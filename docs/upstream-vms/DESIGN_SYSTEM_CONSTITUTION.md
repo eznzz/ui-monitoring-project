@@ -1,0 +1,30 @@
+# VMS Design System Constitution — v1.0 release candidate
+
+## Scope and authority
+The canonical UI source is eznzz/UI-components-vms. The system is framework-free HTML/CSS/JS and independent of WordPress, PHP, databases and application business logic. Monitoring Project and VMS Custom are consumers/reference implementations, not competing standards. Preserve the current palette, Inter, Dashboard shell, existing public classes and demo URLs. Domain rules, permissions, licenses, maritime formats and calculation logic are out of scope; present application-provided data through Data Table. 
+
+## Foundations
+- The canonical values live in [tokens.css](https://github.com/eznzz/UI-components-vms/blob/921015d80d9503a377c28255c180cc777cddded6/tokens/tokens.css). Follow [Foundations](foundations.md) and [Typography](typography.md). No competing token files or unreviewed hard-coded colors, sizes and type roles. Exceptions (icons, optical adjustments, third-party adapters) require an explicit rationale.
+- Light and Dark share typography, spacing and geometry. Use semantic foreground/background pairs, especially primary/on-primary. Resolve theme-dependent aliases at the consuming scope or body.
+- Use a 4px spacing scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64 at 16px reference root), control sizes 32/40/48 and radius 6 for controls, 8 for panels, 12 for cards/modals, 999 for pills. Component-specific exceptions must be documented.
+- Semantic warning/info/destructive colors, elevation, icon sizing, density and breakpoint policies are defined in Foundations. Apply tokens incrementally; browser verification and remaining migration are required.
+- Preserve the original Sidebar/Topbar/Content shell. Extend shared patterns rather than duplicating shell logic. Breakpoints may be content-driven; document them.
+
+## Components and patterns
+- Reuse existing components first. Separate reusable CSS/JS behavior from catalog-only demos and product data. Use native semantics where possible; avoid page-specific IDs in reusable modules.
+- New components have documented variants, applicable default/hover/active/focus/disabled/loading/error/empty states, keyboard and touch interaction, and both themes.
+- Data Table is the default family for structured data: standard, compact, key/value, grouped and editable variants are provided as candidate examples; preserve semantic headers and managed horizontal scroll. Mobile card mode is not the default.
+- The approved expansion is listed in [Roadmap](ROADMAP.md). Do not add unrelated families without review.
+- Keep charts independent of form controls; every chart has a text equivalent. No domain-specific chart or map requirement.
+
+## Integration and CSS
+- Load tokens before base styles and components, then patterns and narrowly scoped application adapters. Avoid global overrides and unjustified !important. Maintain a single vms namespace; migration aliases must be documented.
+- Components receive labels, data and callbacks from the host; never embed business data, PHP or server assumptions. Support RU/EN and long strings without clipping. Demo data are fictional.
+- Consumers pin a reviewed release/commit and record the version. Do not edit consumer repositories while developing the canonical system. Adopt the manifest via a separate reviewed change preserving product architecture; migrate code only in explicit increments.
+
+## Accessibility and quality
+Target WCAG 2.2 AA; no compliance claim without testing. Verify semantics, accessible names, focus visibility and restoration, keyboard (Tab, arrows, Enter/Space, Escape as relevant), contrast, zoom/reflow, reduced motion and both themes. Target 44px touch regions where feasible. Test widths 320/360/375/390/428/600/768/1024/1280/1440/1920; verify iOS Safari and Android Chrome, especially native date controls. 
+Definition of Done: token usage, documented examples, no unrelated regression, interaction tests, keyboard and theme checks, responsive tests, changelog and known limitations. Automated checks complement manual browser and assistive-technology testing. No release is deemed stable solely because documentation exists.
+
+## Governance
+Review changes via PR; record rationale and affected consumers. Keep README, docs and catalog aligned. Add changes to CHANGELOG. Existing project-specific rules remain in consumers. This release candidate consolidates the agreed policy; browser/AT validation and consumer migration remain incremental. See [Integration](integration.md) and [QA](qa.md).
