@@ -115,13 +115,13 @@ function applyTheme(dark){
  });
 }
 function initShared(){
- let stored=null;try{stored=localStorage.getItem('vms-theme');}catch(_){}
+ let stored=null;try{stored=localStorage.getItem('umds-theme')||localStorage.getItem('vms-theme');}catch(_){}
  applyTheme(stored==='dark'||(stored!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches));
  document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{
    const dark=!document.body.classList.contains('dark');applyTheme(dark);
-   try{localStorage.setItem('vms-theme',dark?'dark':'light');}catch(_){}
+   try{localStorage.setItem('umds-theme',dark?'dark':'light');localStorage.setItem('vms-theme',dark?'dark':'light');}catch(_){}
  }));
- window.addEventListener('storage',e=>{if(e.key==='vms-theme')applyTheme(e.newValue==='dark');});
+ window.addEventListener('storage',e=>{if(e.key==='umds-theme'||e.key==='vms-theme')applyTheme(e.newValue==='dark');});
  const menu=document.querySelector('[data-mp-sidebar]');
  const overlay=document.querySelector('[data-mp-overlay]');
  const trigger=document.querySelector('[data-mp-menu]');
