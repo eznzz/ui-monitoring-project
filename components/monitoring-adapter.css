@@ -1,0 +1,15 @@
+/* Consumer-only adapter: use the canonical table representation in the catalog.
+   Preserve the existing date-input-frame rules in mobile.css and leave product modules unchanged. */
+@media(max-width:600px){
+ .table-scroll{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:var(--vms-radius-panel)}
+ .data-table{display:table;width:100%;min-width:620px;border-collapse:collapse}
+ .data-table thead{display:table-header-group}
+ .data-table tbody{display:table-row-group}
+ .data-table tbody tr{display:table-row;padding:0;background:transparent;border:0;border-radius:0}
+ .data-table tbody td{display:table-cell;padding:var(--vms-space-3) 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+ .data-table tbody td::before{content:none}
+ .data-table tbody td:last-child{border-bottom:1px solid var(--line)}
+ .data-table tbody .table-empty{display:table-cell;text-align:center;width:auto}
+ .mobile-sort{display:none}
+}
+@media(max-width:520px){.site-header{flex-wrap:wrap}.header-actions{flex-shrink:1;flex-wrap:wrap;min-width:0}.theme-button{white-space:normal}.page{min-width:0}.panel{max-width:100%}}

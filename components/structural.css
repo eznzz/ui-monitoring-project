@@ -1,0 +1,23 @@
+/* Structural controls, independent of catalog layout. */
+.vms-accordion,.vms-stepper,.vms-tree{font-family:var(--vms-font-body);font-size:var(--vms-type-body-size);line-height:var(--vms-type-body-line);color:var(--vms-color-text)}
+.vms-accordion{border:1px solid var(--vms-color-border);border-radius:var(--vms-radius-panel);overflow:hidden}
+.vms-accordion details+details{border-top:1px solid var(--vms-color-border)}
+.vms-accordion summary{cursor:pointer;padding:var(--vms-space-3);font-weight:var(--vms-weight-semibold);background:var(--vms-color-surface-subtle)}
+.vms-accordion-content{padding:var(--vms-space-3);overflow-wrap:anywhere}
+.vms-stepper{display:flex;flex-wrap:wrap;gap:var(--vms-space-3);list-style:none;padding:0;margin:0}
+.vms-stepper li{flex:1 1 8rem;display:flex;align-items:center;gap:var(--vms-space-2);min-width:0}
+.vms-stepper-mark{display:grid;place-items:center;flex:0 0 var(--vms-control-sm);height:var(--vms-control-sm);border:1px solid var(--vms-color-border);border-radius:var(--vms-radius-pill);background:var(--vms-color-surface-subtle)}
+.vms-stepper [aria-current=step] .vms-stepper-mark,.vms-stepper [data-complete] .vms-stepper-mark{background:var(--vms-color-primary);color:var(--vms-color-on-primary);border-color:var(--vms-color-primary)}
+.vms-stepper [aria-current=step]{font-weight:var(--vms-weight-semibold)}
+.vms-tree,.vms-tree [role=group]{list-style:none;padding:0;margin:0}
+.vms-tree [role=group]{padding-inline-start:var(--vms-space-5)}
+.vms-tree [role=group][hidden]{display:none}
+.vms-tree [role=treeitem]{outline:none}
+.vms-tree-row{display:flex;align-items:center;gap:var(--vms-space-2);min-height:var(--vms-control-sm);padding:var(--vms-space-1) var(--vms-space-2);border-radius:var(--vms-radius-control);cursor:pointer;overflow-wrap:anywhere}
+.vms-tree [role=treeitem]:focus>.vms-tree-row{outline:2px solid var(--vms-color-focus);outline-offset:-2px}
+.vms-tree [aria-selected=true]>.vms-tree-row{background:var(--vms-color-selected-bg);color:var(--vms-color-primary)}
+.vms-tree [aria-expanded]>.vms-tree-row::before{content:"▸";width:1em}
+.vms-tree [aria-expanded=true]>.vms-tree-row::before{content:"▾"}
+.vms-tree [role=treeitem]:not([aria-expanded])>.vms-tree-row::before{content:"";width:1em}
+.vms-accordion summary:focus-visible{outline:2px solid var(--vms-color-focus);outline-offset:-2px}
+@media(pointer:coarse){.vms-accordion summary,.vms-tree-row{min-height:var(--vms-touch-target);box-sizing:border-box}}
