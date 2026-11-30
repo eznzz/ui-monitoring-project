@@ -1,4 +1,6 @@
-# Typography — Universal Monitoring Design System Kit v0.6.8 candidate
+> Upstream reference at `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Core-only consumer scope; Map references are upstream context, not installed or approved here. Relative links adapted to this repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
+
+# Typography — Universal Monitoring Design System Kit v1.1 RC
 
 Inter is the primary family; retain the existing fallback stack. Supported weights are 400, 500, 600, 700. Use semantic role tokens in [tokens.css](../../tokens/tokens.css), with rem-based sizing. The following values assume a 16px root; do not lock the root font size or disable browser zoom.
 
@@ -25,4 +27,4 @@ Inter is the primary family; retain the existing fallback stack. Supported weigh
 
 Use all three role properties (size, weight, line) together. Headings follow document semantics, independent of visual style. Use tabular numerals for comparable numerical data when appropriate. Meaningful UI text defaults to at least 12px; decorative icon glyphs are not text and may use other sizes. Use 16px input text on coarse-pointer devices. SVG chart text scales with the viewBox; verify readability and retain the accessible data summary. Body and control sizes are the same in Light and Dark. Use localized labels; avoid clipping long text. CDN loading is retained for compatibility; local font distribution and license verification are future work.
 
-The catalog shows the role samples. This is the proposed first unified scale; acceptance is via review and browser QA, not a claim of existing WCAG compliance.
+The catalog shows the role samples. This is the approved unified scale; implementation acceptance is via visual review and browser QA, not a claim of existing WCAG compliance.

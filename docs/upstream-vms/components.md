@@ -1,4 +1,6 @@
-# Component Standards — Universal Monitoring Design System Kit v0.5
+> Upstream reference at `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Core-only consumer scope; Map references are upstream context, not installed or approved here. Relative links adapted to this repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
+
+# Component Standards — Universal Monitoring Design System Kit v1.1 RC
 
 All interactive components must support visible keyboard focus, semantic HTML, and readable text in both themes. The demos are examples, not production-certified accessibility implementations.
 
@@ -33,7 +35,7 @@ All interactive components must support visible keyboard focus, semantic HTML, a
 - Check both light and dark modes and reduced-motion preferences.
 
 ## Remaining work
-Component-level automated tests, responsive touch target auditing, validation patterns, and full keyboard screen-reader QA are planned for v0.9.
+Component and browser smoke tests are implemented; coverage is not exhaustive. Touch targets, validation edge cases and screen-reader QA still require review.
 
 
 ## Data Table — v0.6
@@ -83,33 +85,38 @@ More standalone patterns such as uploads, breadcrumbs and dedicated pagination w
 - Next QA: cross-browser rendering, screen-reader testing, threshold contrast, localization and integration with real data APIs.
 
 ## Planned expansion
-See [Roadmap](ROADMAP.md) for the 17 approved additions. Use [Typography](typography.md) and the [Constitution](DESIGN_SYSTEM_CONSTITUTION.md) for new work. Planned components are not yet implemented.
+See [Roadmap](ROADMAP.md) for the 17 approved additions. Use [Typography](typography.md) and the [Constitution](DESIGN_SYSTEM_CONSTITUTION.md) for new work. The approved expansion is implemented in the candidate; historical version labels below identify increments.
 
 ## Basic components — v0.7.0
-Load tokens/tokens.css then components/basic.css; optionally load basic.js for interactive helpers (window.VMSBasic). basic-demo.js is catalog-only. No backend or framework dependency.
+Load tokens/tokens.css then components/basic.css; optionally load basic.js for interactive helpers (window.UMDSBasic). basic-demo.js is catalog-only. No backend or framework dependency.
 
 - Breadcrumbs: labeled nav, ordered list, real links, aria-current=page on final item; wrap long labels. No invented links in production.
 - Textarea: native textarea, visible label, optional maxlength/counter, readonly/disabled/error states; associate help/error via aria-describedby. textareaCounter(input, output) returns cleanup. Host validates content; counter uses native UTF-16 length matching maxlength.
 - Tag / Chip: static span, toggle button with aria-pressed, removable span with a separately labeled button. toggleChip(button, callback) and removableChip(chip, button, {onRemove, fallback}) return cleanup. Supply a focusable fallback when the last chip is removed. Status Badge remains distinct from selectable tags.
 - Progress Bar: native progress, labeled, value/max for determinate and no value for indeterminate. Host updates values and reports completion/error separately. Do not use as an input control.
-- Pagination: labeled nav; VMSBasic.pagination(container, {total,pageSize,page,labels,onChange}) returns update(page,total,pageSize) and page getter. 1-based pages, clamped boundaries, zero results, compact ellipsis, localized labels, native buttons and focus on current page after navigation. Caller supplies data fetching and announces new content. Standalone; existing Data Table paging remains unchanged until consolidation.
+- Pagination: labeled nav; UMDSBasic.pagination(container, {total,pageSize,page,labels,onChange}) returns update(page,total,pageSize) and page getter. 1-based pages, clamped boundaries, zero results, compact ellipsis, localized labels, native buttons and focus on current page after navigation. Caller supplies data fetching and announces new content. Standalone; existing Data Table paging remains unchanged until consolidation.
 
-Verify Light/Dark, long labels, keyboard, touch and narrow viewports. Browser and AT QA pending.
+Verify Light/Dark, long labels, keyboard, touch and narrow viewports. Browser smoke coverage exists; full manual and AT QA remain pending.
 
 ## Advanced controls — v0.7.1 candidate
-Load advanced.css and advanced.js after tokens and basic.css. VMSAdvanced.picker takes options ({value,label,disabled}), mode auto/combo/multi, initial value, localized labels and onChange; use unique listbox IDs and labeled inputs. Autocomplete permits free text, Combobox clears unmatched text on leaving, MultiSelect uses removable chips. Arrow keys, Enter, Escape and outside dismissal are supported. VMSAdvanced.menu(trigger,list,{onAction}) uses menuitem buttons and restores focus on action/Escape. Host owns destructive confirmation and async data. Popup collision, screen readers and touch require browser QA.
+Load advanced.css and advanced.js after tokens and basic.css. UMDSAdvanced.picker takes options ({value,label,disabled}), mode auto/combo/multi, initial value, localized labels and onChange; use unique listbox IDs and labeled inputs. Autocomplete uses a magnifying-glass prefix and emits free text (including selected suggestion labels); Combobox uses an explicit chevron toggle to show all choices, emits option IDs, and clears unmatched text on leaving. MultiSelect uses removable chips. Arrow keys, Enter, Escape and outside dismissal are supported. UMDSAdvanced.menu(trigger,list,{onAction}) uses menuitem buttons and restores focus on action/Escape. Host owns destructive confirmation and async data. Popup collision, screen readers and touch require browser QA.
 
 ## Structural components — v0.7.2 candidate
-Load structural.css and structural.js. Accordion uses native details/summary; VMSStructural.accordion(root,{single}) optionally limits open panels. Stepper uses ordered list, aria-current=step and completed status, with go(index) and current getter; host controls validation and navigation. Tree View uses tree/treeitem/group semantics, roving tabindex, Up/Down/Home/End, Right/Left expansion, Enter/Space selection. Provide localized accessible names, unique values, and onSelect callback. Browser and AT QA pending.
+Load structural.css and structural.js. Accordion uses native details/summary; UMDSStructural.accordion(root,{single}) defaults to multiple open panels; single:true remains an explicit host option. Stepper uses ordered list, aria-current=step and completed status, with go(index) and current getter; host controls validation and navigation. Tree View uses tree/treeitem/group semantics, roving tabindex, Up/Down/Home/End, Right/Left expansion, Enter/Space selection. Provide localized accessible names, unique values, and onSelect callback. Browser smoke coverage exists; full manual and AT QA remain pending.
 
 ## File components — v0.8.0 candidate
-Load files.css and files.js. File Upload supports native selection, drag/drop, maximum byte/count and MIME/extension rules, removal and preview callbacks. VMSFiles.upload(root, options) returns files getter and destroy. It does not upload files; host supplies server-side validation, transport, progress and security checks. File Preview accepts local File objects; VMSFiles.preview(root).show(file) supports raster images, sandboxed browser PDF and bounded plain text, with download fallback. Object URLs are revoked on replacement/clear/destroy. No HTML or SVG execution. Test PDF and mobile browser support; client-side MIME and extension checks are not security boundaries.
+Load files.css and files.js. File Upload supports native selection, drag/drop, maximum byte/count and MIME/extension rules, removal and preview callbacks. UMDSFiles.upload(root, options) returns files getter and destroy. It does not upload files; host supplies server-side validation, transport, progress and security checks. File Preview accepts local File objects; UMDSFiles.preview(root).show(file) supports raster images, sandboxed browser PDF and bounded plain text, with download fallback. Object URLs are revoked on replacement/clear/destroy. No HTML or SVG execution. Test PDF and mobile browser support; client-side MIME and extension checks are not security boundaries.
 
 ## Interaction components — v0.8.1 candidate
-Notification Center: VMSInteraction.notifications(root,{items,labels,onChange,onOpen}), items carry id/title/message/time/read; update and destroy methods. Read state, mark all, accessible disclosure and Escape dismissal; host persists state. Context Menu: VMSInteraction.contextMenu(target,trigger,list,{onAction}) reuses advanced menu keyboard support and supports right-click, Shift+F10 and visible button. Host supplies actions; destructive actions require confirmation. Viewport placement is bounded; test clipping, focus and touch in browsers.
+Notification Center uses Font Awesome Free fa-bell; Context Menu uses fa-ellipsis-vertical, with accessible button names. Notification Center: UMDSInteraction.notifications(root,{items,labels,onChange,onOpen}), items carry id/title/message/time/read; update and destroy methods. Read state, mark all, accessible disclosure and Escape dismissal; host persists state. Context Menu: UMDSInteraction.contextMenu(target,trigger,list,{onAction}) reuses advanced menu keyboard support and supports right-click, Shift+F10 and visible button. Host supplies actions; destructive actions require confirmation. Viewport placement is bounded; test clipping, focus and touch in browsers.
 
 ## Error Page — v0.8.2 candidate
-Load system.css. Use vms-error-page with a semantic heading, human-readable message, optional error code, and real recovery actions. 403, 404, 500 and 503 examples are catalog-only. Host supplies localized content, real HTTP status, retry logic and routing; never expose stack traces or secrets. No JS dependency for the reusable template.
+Load system.css. Use umds-error-page with a semantic heading, human-readable message, optional error code, and real recovery actions. 403, 404, 500 and 503 examples are catalog-only. Host supplies localized content, real HTTP status, retry logic and routing; never expose stack traces or secrets. No JS dependency for the reusable template.
 
 ## Shared patterns — v1.0 RC
-The original Data Table now uses VMSBasic.pagination; individual selection does not replace the focused checkbox. Density selector is live. patterns.css provides semantic key/value, grouped and editable table variants (vms-data-grid); VMSPatterns.editableTable delegates local changes to the host, which owns validation and saving. Page Header composes breadcrumbs, title, description and actions. Confirmation uses a native dialog/form method=dialog, cancel autofocus, Promise<boolean> and focus restoration; the host executes destructive actions only on true. Dashboard shell retains existing classes and adds inert closed mobile sidebar. No domain format or backend behavior is added.
+The original Data Table now uses UMDSBasic.pagination; individual selection does not replace the focused checkbox. Density selector is live. Data Grid is the only catalog family for structured tabular data. Separate Key / Value, Grouped and Editable Table specimens are retired; existing umds-data-grid CSS and editableTable helper remain compatibility primitives, not separate normative components. Host owns validation and saving. Page Header composes breadcrumbs, title, description and actions. Confirmation uses a native dialog/form method=dialog, cancel autofocus, Promise<boolean> and focus restoration; the host executes destructive actions only on true. Dashboard shell retains existing classes and adds inert closed mobile sidebar. No domain format or backend behavior is added.
+
+## Map Visualization
+See [Map standard](https://github.com/eznzz/UMDS-kit/blob/3fa101acfcae1b292bea5e927e359d6a90fe6b51/docs/maps.md) and [interactive catalog](https://github.com/eznzz/UMDS-kit/blob/3fa101acfcae1b292bea5e927e359d6a90fe6b51/maps/index.html). The 23 map components and patterns reuse existing controls and data presentation. Engine-neutral mock catalog, no backend.
+
+Combobox disclosure uses Font Awesome Free `fa-chevron-down` when closed and `fa-chevron-up` when open, synchronized with aria-expanded. Autocomplete uses `fa-magnifying-glass`.
