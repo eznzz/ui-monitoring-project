@@ -1,7 +1,7 @@
 {
-  "version": "1.1-rc-core-pilot",
+  "version": "1.1-rc",
   "source_repository": "eznzz/UMDS-kit",
-  "source_commit": "3fa101acfcae1b292bea5e927e359d6a90fe6b51",
+  "source_commit": "ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2",
   "distribution": "vendored-local",
   "files": [
     {
@@ -172,7 +172,7 @@
     },
     {
       "path": "playwright.config.cjs",
-      "reason": "Consumer-specific test discovery; no map tests. Original upstream blob 5f8bfe54bf160cf592000236dc2e4e0062d63f91"
+      "reason": "Consumer-specific test discovery, including product browser suite."
     }
   ],
   "consumer_adapters": [
@@ -183,13 +183,6 @@
     "modules/shared/confirm.js",
     "modules/auth/login.css"
   ],
-  "notes": "Core-only trial, upstream Core static/browser passed run 46414228597; Map excluded (Chromium SVG failures). Visual and consumer acceptance pending. No runtime upstream dependency.",
-  "name": "Universal Monitoring Design System Kit",
-  "excluded": [
-    "maps/**",
-    "components/map*.js",
-    "components/map.css",
-    "tokens/map-tokens.css",
-    "tests/maps*"
-  ]
+  "notes": "Owner-requested synchronization to current upstream v1.1 RC. All existing 33 exact runtime/test blobs match upstream; local adapters retained. Upstream CI passed run 46482697729. Consumer baseline 357 browser tests passed run 46432846867; new candidate CI and manual acceptance pending. No runtime upstream dependency.",
+  "name": "Universal Monitoring Design System Kit"
 }

@@ -1,4 +1,4 @@
-# Foundations — Monitoring Project — UMDS Core v1.1 RC
+# Foundations — Monitoring Project — UMDS v1.1 RC
 
 The canonical design tokens live in [`tokens/tokens.css`](../tokens/tokens.css). Both the Dashboard and the component catalog load it **before** their own layout and component stylesheets.
 
@@ -37,5 +37,5 @@ Shared semantic values are defined in `tokens/tokens.css` on `:root` for light m
 Smoke-test both pages: switch Light → Dark → Light, reload, follow Dashboard ↔ Catalog links, and confirm that theme selection persists; check primary button contrast, sidebar active item, input backgrounds, status indicators and table rows. Full browser and assistive-technology testing remains pending.
 
 ## Current Core adoption
-UMDS Core v1.1 RC, installed as `1.1-rc-core-pilot` in DESIGN_SYSTEM_VERSION.json; source `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Consumer PR #21 merged at `972a01b43b75db621ad6b74ec55852815727a66c`. Map is expressly excluded. Automated main CI passed (78/78 browser tests, 34/34 pinned blobs); visual and device acceptance remains open.
+UMDS v1.1 RC, installed as `1.1-rc` in DESIGN_SYSTEM_VERSION.json; source `ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2`. Upstream CI passed ([run 46482697729](https://github.com/eznzz/UMDS-kit/actions/runs/46482697729)). Previous consumer main baseline passed 357/357 browser tests and 33/33 pinned blobs ([run 46432846867](https://github.com/eznzz/ui-monitoring-project/actions/runs/46432846867)); new snapshot CI and manual visual/device acceptance remain pending.
 See [canonical foundations](upstream-vms/foundations.md), [typography](upstream-vms/typography.md), [namespace migration](upstream-vms/namespace-migration.md). Legacy aliases are provided by tokens/legacy-vms.css, not separate values. Existing product-specific overrides are transitional; visual audit remains pending.

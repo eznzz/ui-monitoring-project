@@ -1,4 +1,4 @@
-> Upstream reference at `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Core-only consumer scope; Map references are upstream context, not installed or approved here. Relative links adapted to this repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
+> Upstream reference at `ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2` (UMDS v1.1 RC). Relative asset links adapted to the local repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
 
 # Foundations — Universal Monitoring Design System Kit v1.1 RC
 
@@ -30,7 +30,7 @@ Outlined; height `--umds-input-height: 40px`, radius `--umds-input-radius: 6px`,
 <link rel="stylesheet" href="style.css">
 ```
 
-The catalog uses `../tokens/tokens.css` instead. Set `body.dark` to switch the theme in both experiences; existing JavaScript manages and persists it. Change a shared token in the canonical file rather than in either component stylesheet.
+The catalog uses `../../tokens/tokens.css` instead. Set `body.dark` to switch the theme in both experiences; existing JavaScript manages and persists it. Change a shared token in the canonical file rather than in either component stylesheet.
 
 ## Scope
 Component-specific geometry (sidebar width) remains local to the Dashboard. This is an early implementation and not a full accessibility compliance audit.

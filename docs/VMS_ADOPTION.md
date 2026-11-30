@@ -1,8 +1,8 @@
 # Universal Monitoring Design System Kit adoption — Monitoring Project
 
 ## Current status (2026-11-30)
-UMDS Core v1.1 RC, installed as `1.1-rc-core-pilot` in DESIGN_SYSTEM_VERSION.json; source `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Consumer PR #21 merged at `972a01b43b75db621ad6b74ec55852815727a66c`. Map is expressly excluded. Automated main CI passed (78/78 browser tests, 34/34 pinned blobs); visual and device acceptance remains open.
-Historical increments below retain their original status at the time of writing; current status above takes precedence.
+UMDS v1.1 RC, installed as `1.1-rc` in DESIGN_SYSTEM_VERSION.json; source `ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2`. Upstream CI passed ([run 46482697729](https://github.com/eznzz/UMDS-kit/actions/runs/46482697729)). Previous consumer main baseline passed 357/357 browser tests and 33/33 pinned blobs ([run 46432846867](https://github.com/eznzz/ui-monitoring-project/actions/runs/46432846867)); new snapshot CI and manual visual/device acceptance remain pending.
+The current snapshot supersedes the earlier pilot. All 33 pinned code/test blobs already match upstream. Eight upstream standards documents refreshed; existing adapted pages, native date frames, mobile behavior and product logic retained. Historical increments below retain their original status at the time of writing; current status above takes precedence.
 
 Upstream: [Universal Monitoring Design System Kit, PR #4](https://github.com/eznzz/UMDS-kit/pull/4), [pinned revision](https://github.com/eznzz/UMDS-kit/blob/77a17f3e91f90386e5e3f4cd3409de5f107afb75/README.md), v1.0 RC.
 Consumer baseline: `8788003167b1289c94e74d1732e59da97cc5690b`.
@@ -30,5 +30,5 @@ The canonical source is maintained independently. Monitoring vendors the reviewe
 ## Approved rebranding synchronization
 Upstream PR #4 merged at 77a17f3e91f90386e5e3f4cd3409de5f107afb75. All four upstream CI jobs passed. This update preserves legacy technical VMS identifiers, maritime business modules and Monitoring Project branding; only the generic catalog examples and design system documentation change. Consumer CI must run again. Existing upstream-vms path remains a compatibility documentation path.
 
-## Core-only pilot
-Pinned 3fa101acfcae1b292bea5e927e359d6a90fe6b51; upstream run 46414228597 Core passed; Map explicitly excluded. Merged in PR #21; consumer main CI passed; visual approval pending. Local native date frames, branding, mobile adapters, business modules and permissions retained. Compatibility alias stylesheet imported locally.
+## Historical Core pilot
+Pinned 3fa101acfcae1b292bea5e927e359d6a90fe6b51; upstream run 46414228597 Core passed. Merged in PR #21; consumer main CI passed; visual approval pending. Local native date frames, branding, mobile adapters, business modules and permissions retained. Compatibility alias stylesheet imported locally.
