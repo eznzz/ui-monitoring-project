@@ -1,6 +1,6 @@
 # Monitoring Project Design System
 
-**UI standard:** [UMDS Core v1.1 RC](docs/DESIGN_SYSTEM_CONSTITUTION.md). UMDS Core v1.1 RC, installed as `1.1-rc-core-pilot` in DESIGN_SYSTEM_VERSION.json; source `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Consumer PR #21 merged at `972a01b43b75db621ad6b74ec55852815727a66c`. Map is expressly excluded. Automated main CI passed (78/78 browser tests, 34/34 pinned blobs); visual and device acceptance remains open. See [adoption](docs/VMS_ADOPTION.md) and [QA status](docs/CORE_QA.md).
+**UI standard:** [UMDS v1.1 RC](docs/DESIGN_SYSTEM_CONSTITUTION.md). UMDS v1.1 RC, installed as `1.1-rc` in DESIGN_SYSTEM_VERSION.json; source `ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2`. Upstream CI passed ([run 46482697729](https://github.com/eznzz/UMDS-kit/actions/runs/46482697729)). Previous consumer main baseline passed 357/357 browser tests and 33/33 pinned blobs ([run 46432846867](https://github.com/eznzz/ui-monitoring-project/actions/runs/46432846867)); new snapshot CI and manual visual/device acceptance remain pending. See [adoption](docs/VMS_ADOPTION.md) and [QA status](docs/CORE_QA.md).
 
 A lightweight, framework-free dashboard template and a growing design system for enterprise interfaces.
 
@@ -95,5 +95,5 @@ MIT — see [LICENSE](LICENSE).
 
 Все новые экраны расположены отдельно в каталоге [`modules/`](modules/README.md); каталог и Dashboard используют обновлённый Core; продуктовая mock-логика сохранена. В Platform Admin при создании компании выбирается **тип объектов** из централизованного mock-справочника (пока только Vessels). В Company Admin создаются пользователи с ролями **office / vessel**, а карточка судна заполняется в [отдельном редакторе Ship Particulars](modules/tenant/vessel.html), основанном на загруженном двухстраничном документе. **Все девять полноценных модулей оплачиваются отдельно и включаются исключительно через интерфейс платформы**. Это статический UI-прототип на mock-данных, не настоящая авторизация или обработка платежей.
 
-## Embedded UMDS Core distribution
-UMDS Core v1.1 RC is vendored locally (tokens, components, dashboard shell CSS/JS). [Version manifest](DESIGN_SYSTEM_VERSION.json) records the upstream commit and exact files. No runtime dependency on the upstream repository; third-party fonts/icons still use CDN. Consumer module behavior is retained. See [adoption plan](docs/VMS_ADOPTION.md).
+## Embedded UMDS distribution
+UMDS v1.1 RC is vendored locally (tokens, components, dashboard shell CSS/JS). [Version manifest](DESIGN_SYSTEM_VERSION.json) records the upstream commit and exact files. No runtime dependency on the upstream repository; third-party fonts/icons still use CDN. Consumer module behavior is retained. See [adoption plan](docs/VMS_ADOPTION.md).

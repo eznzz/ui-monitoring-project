@@ -1,8 +1,8 @@
-# Monitoring Project — UI Constitution / UMDS Core v1.1 RC
+# Monitoring Project — UI Constitution / UMDS v1.1 RC
 
 ## Источник стандартов и приоритет
 
-Канонический источник общих UI-стандартов — [Universal Monitoring Design System Kit](https://github.com/eznzz/UMDS-kit/blob/3fa101acfcae1b292bea5e927e359d6a90fe6b51/README.md), утверждённая ревизия `3fa101acfcae1b292bea5e927e359d6a90fe6b51` (Core-only consumer PR #21; upstream full kit remains RC). Monitoring Project является потребителем дизайн-системы и источником собственных продуктовых и архитектурных решений.
+Канонический источник общих UI-стандартов — [Universal Monitoring Design System Kit](https://github.com/eznzz/UMDS-kit/blob/ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2/README.md), зафиксированная ревизия `ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2` (v1.1 RC; ручная приёмка не завершена). Monitoring Project является потребителем дизайн-системы и источником собственных продуктовых и архитектурных решений.
 
 Нормативные документы зафиксированной ревизии: [Universal Monitoring Design System Kit Constitution](upstream-vms/DESIGN_SYSTEM_CONSTITUTION.md), [Foundations](upstream-vms/foundations.md), [Typography](upstream-vms/typography.md), [Components](upstream-vms/components.md), [Roadmap](upstream-vms/ROADMAP.md), [Integration](upstream-vms/integration.md), [QA](upstream-vms/qa.md). Локальные копии документации не являются отдельным стандартом. Обновлять их только при согласованном изменении upstream SHA.
 
@@ -20,7 +20,7 @@
 
 ## Статус интеграции
 
-UMDS Core v1.1 RC поставляется локальными файлами в `tokens/`, `components/`, корневых `style.css` и `script.js`. Файл [DESIGN_SYSTEM_VERSION.json](../DESIGN_SYSTEM_VERSION.json) фиксирует утверждённый SHA и контрольные суммы. Обновлять upstream первым, затем переносить согласованный snapshot отдельным PR с consumer QA. Не использовать Git Submodules, внешнюю загрузку VMS CSS/JS или runtime-зависимость от GitHub. Локальные адаптеры сохраняют бренд и специфичные сценарии. Consumer main CI: 78/78 browser tests, 34/34 blobs; ручная визуальная и device/AT приёмка не завершена. Сторонние шрифты и иконки пока подключаются по CDN; полная offline-работа не подтверждена. См. [план](VMS_ADOPTION.md).
+UMDS v1.1 RC поставляется локальными файлами в `tokens/`, `components/`, корневых `style.css` и `script.js`. Файл [DESIGN_SYSTEM_VERSION.json](../DESIGN_SYSTEM_VERSION.json) фиксирует утверждённый SHA и контрольные суммы. Обновлять upstream первым, затем переносить согласованный snapshot отдельным PR с consumer QA. Не использовать Git Submodules, внешнюю загрузку VMS CSS/JS или runtime-зависимость от GitHub. Локальные адаптеры сохраняют бренд и специфичные сценарии. Предыдущий consumer main CI: 357/357 browser tests, 33/33 blobs; CI новой ревизии и ручная визуальная и device/AT приёмка не завершены. Сторонние шрифты и иконки пока подключаются по CDN; полная offline-работа не подтверждена. См. [план](VMS_ADOPTION.md).
 
 ## Flat UI, typography and scope
-Постоянные поверхности без декоративных теней; временные overlays могут использовать общие popover/dialog shadows. Inter 400/500/600/700, Font Awesome Free 6.5.2, spacing 4/8/12/16/20/24/32/40/48/64, control 32/40/48, radius 6/8/12 для control/panel/card. Обе темы используют одну геометрию. Новая карта не входит в Monitoring Project; разработка карты продолжается только в UMDS-kit. Не переносить её файлы, тесты и зависимости. [Текущая QA](CORE_QA.md).
+Постоянные поверхности без декоративных теней; временные overlays могут использовать общие popover/dialog shadows. Inter 400/500/600/700, Font Awesome Free 6.5.2, spacing 4/8/12/16/20/24/32/40/48/64, control 32/40/48, radius 6/8/12 для control/panel/card. Обе темы используют одну геометрию. [Текущая QA](CORE_QA.md).

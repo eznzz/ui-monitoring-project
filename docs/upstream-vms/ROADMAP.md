@@ -1,4 +1,4 @@
-> Upstream reference at `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Core-only consumer scope; Map references are upstream context, not installed or approved here. Relative links adapted to this repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
+> Upstream reference at `ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2` (UMDS v1.1 RC). Relative asset links adapted to the local repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
 
 # Universal Monitoring Design System Kit — roadmap
 
@@ -19,8 +19,5 @@ The approved expansion includes exactly 17 new components. No domain-specific da
 
 Reference sources: original VMS catalog; Monitoring Project constitution, mobile QA and confirmation pattern; VMS Custom typography/spacing/control-size experience. Consumer migration is a separate step after canonical review. Do not copy business logic or project-specific CSS wholesale.
 
-## v1.1 candidate — Map Visualization
-23 approved components and patterns in [map standard](https://github.com/eznzz/UMDS-kit/blob/3fa101acfcae1b292bea5e927e359d6a90fe6b51/docs/maps.md). Foundations, markers, controls, fullscreen, overlays, spatial visualization and layout specimens are in the candidate; optional Leaflet adapter contract included. Real engine integration, anchored popup placement, rich tooltip and heading behavior, visual/AT/mobile QA remain open. No stable release tag.
-
 ## v1.1 RC — Core acceptance
-Independent Core static/browser gates and visual review before consumer adoption. Map continues independently; full-kit release remains RC.
+Core static/browser gates and visual review before consumer adoption. Full-kit release remains RC.

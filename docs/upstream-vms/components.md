@@ -1,4 +1,4 @@
-> Upstream reference at `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Core-only consumer scope; Map references are upstream context, not installed or approved here. Relative links adapted to this repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
+> Upstream reference at `ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2` (UMDS v1.1 RC). Relative asset links adapted to the local repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
 
 # Component Standards — Universal Monitoring Design System Kit v1.1 RC
 
@@ -115,8 +115,5 @@ Load system.css. Use umds-error-page with a semantic heading, human-readable mes
 
 ## Shared patterns — v1.0 RC
 The original Data Table now uses UMDSBasic.pagination; individual selection does not replace the focused checkbox. Density selector is live. Data Grid is the only catalog family for structured tabular data. Separate Key / Value, Grouped and Editable Table specimens are retired; existing umds-data-grid CSS and editableTable helper remain compatibility primitives, not separate normative components. Host owns validation and saving. Page Header composes breadcrumbs, title, description and actions. Confirmation uses a native dialog/form method=dialog, cancel autofocus, Promise<boolean> and focus restoration; the host executes destructive actions only on true. Dashboard shell retains existing classes and adds inert closed mobile sidebar. No domain format or backend behavior is added.
-
-## Map Visualization
-See [Map standard](https://github.com/eznzz/UMDS-kit/blob/3fa101acfcae1b292bea5e927e359d6a90fe6b51/docs/maps.md) and [interactive catalog](https://github.com/eznzz/UMDS-kit/blob/3fa101acfcae1b292bea5e927e359d6a90fe6b51/maps/index.html). The 23 map components and patterns reuse existing controls and data presentation. Engine-neutral mock catalog, no backend.
 
 Combobox disclosure uses Font Awesome Free `fa-chevron-down` when closed and `fa-chevron-up` when open, synchronized with aria-expanded. Autocomplete uses `fa-magnifying-glass`.

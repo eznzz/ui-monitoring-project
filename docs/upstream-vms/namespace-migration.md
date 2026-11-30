@@ -1,4 +1,4 @@
-> Upstream reference at `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Core-only consumer scope; Map references are upstream context, not installed or approved here. Relative links adapted to this repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
+> Upstream reference at `ea6a573fdb9eee6cf306370a18e395a3dcdb7fb2` (UMDS v1.1 RC). Relative asset links adapted to the local repository. See [local constitution](../DESIGN_SYSTEM_CONSTITUTION.md) and [consumer QA](../CORE_QA.md).
 
 # Universal Monitoring Design System Kit — namespace migration
 
