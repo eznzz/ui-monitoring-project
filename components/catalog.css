@@ -33,8 +33,8 @@ body.dark{color-scheme:dark}
 .table-pagination button:disabled{opacity:.45;cursor:not-allowed}
 .table-status-pill{display:inline-flex;align-items:center;gap:var(--vms-space-2);border:1px solid var(--line);border-radius:var(--vms-radius-pill);padding:var(--vms-space-1) 10px;white-space:nowrap;font-size:var(--vms-type-badge-size);font-weight:var(--vms-type-badge-weight);line-height:var(--vms-type-badge-line);}
 .table-status-pill::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 8px}
-.table-status-pill[data-status="В пути"]{color:var(--vms-status-in-transit)}
-.table-status-pill[data-status="В порту"]{color:var(--vms-status-in-port)}
+.table-status-pill[data-status="Активен"]{color:var(--vms-status-in-transit)}
+.table-status-pill[data-status="Ожидание"]{color:var(--vms-status-in-port)}
 .table-status-pill[data-status="Обслуживание"]{color:var(--vms-status-maintenance)}
 .table-empty{text-align:center;color:var(--muted);padding:28px 14px!important}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

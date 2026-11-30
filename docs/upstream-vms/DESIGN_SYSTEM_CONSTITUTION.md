@@ -1,10 +1,10 @@
-# VMS Design System Constitution — v1.0 release candidate
+# Universal Monitoring Design System Kit Constitution — v1.0 release candidate
 
 ## Scope and authority
-The canonical UI source is eznzz/UI-components-vms. The system is framework-free HTML/CSS/JS and independent of WordPress, PHP, databases and application business logic. Monitoring Project and VMS Custom are consumers/reference implementations, not competing standards. Preserve the current palette, Inter, Dashboard shell, existing public classes and demo URLs. Domain rules, permissions, licenses, maritime formats and calculation logic are out of scope; present application-provided data through Data Table. 
+The canonical UI source is eznzz/UMDS-kit. The system is framework-free HTML/CSS/JS and independent of WordPress, PHP, databases and application business logic. Monitoring Project and VMS Custom are consumers/reference implementations, not competing standards. Preserve the current palette, Inter, Dashboard shell, existing public classes and demo URLs. Domain rules, permissions, licenses, sector-specific formats and calculation logic are out of scope; present application-provided data through Data Table. 
 
 ## Foundations
-- The canonical values live in [tokens.css](https://github.com/eznzz/UI-components-vms/blob/921015d80d9503a377c28255c180cc777cddded6/tokens/tokens.css). Follow [Foundations](foundations.md) and [Typography](typography.md). No competing token files or unreviewed hard-coded colors, sizes and type roles. Exceptions (icons, optical adjustments, third-party adapters) require an explicit rationale.
+- The canonical values live in [tokens.css](../../tokens/tokens.css). Follow [Foundations](foundations.md) and [Typography](typography.md). No competing token files or unreviewed hard-coded colors, sizes and type roles. Exceptions (icons, optical adjustments, third-party adapters) require an explicit rationale.
 - Light and Dark share typography, spacing and geometry. Use semantic foreground/background pairs, especially primary/on-primary. Resolve theme-dependent aliases at the consuming scope or body.
 - Use a 4px spacing scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64 at 16px reference root), control sizes 32/40/48 and radius 6 for controls, 8 for panels, 12 for cards/modals, 999 for pills. Component-specific exceptions must be documented.
 - Semantic warning/info/destructive colors, elevation, icon sizing, density and breakpoint policies are defined in Foundations. Apply tokens incrementally; browser verification and remaining migration are required.
@@ -28,3 +28,6 @@ Definition of Done: token usage, documented examples, no unrelated regression, i
 
 ## Governance
 Review changes via PR; record rationale and affected consumers. Keep README, docs and catalog aligned. Add changes to CHANGELOG. Existing project-specific rules remain in consumers. This release candidate consolidates the agreed policy; browser/AT validation and consumer migration remain incremental. See [Integration](integration.md) and [QA](qa.md).
+
+## Naming and autonomous distribution
+Use the full name Universal Monitoring Design System Kit in documentation; the repository is `eznzz/UMDS-kit`. The kit is industry-neutral across transportation, infrastructure, industrial and other monitoring systems. Existing VMS technical identifiers are retained as compatibility contracts until a separately reviewed migration. No domain-specific statuses or business rules are normative. Consumers embed approved files locally, pin the upstream revision and record adapted files; no runtime loading from the upstream repository or Git submodules. Update upstream first, then synchronize consumers in reviewed PRs.

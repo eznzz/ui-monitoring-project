@@ -18,12 +18,12 @@ if(!spark)data.forEach((n,i)=>{const dot=el('circle',{cx:x(i),cy:y(n),r:4,fill:p
 parent.append(svg);
 }
 function bar(){
-const p=$('chart-bar');p.replaceChildren();const theme=getComputedStyle(document.body),primary=theme.getPropertyValue('--vms-color-primary').trim()||'#24518F',muted=theme.getPropertyValue('--vms-color-muted').trim()||'#6B7280',border=theme.getPropertyValue('--vms-color-border').trim()||'#CBD5E1',data=[24,38,19],labels=['Порт A','Порт B','Порт C'];
+const p=$('chart-bar');p.replaceChildren();const theme=getComputedStyle(document.body),primary=theme.getPropertyValue('--vms-color-primary').trim()||'#24518F',muted=theme.getPropertyValue('--vms-color-muted').trim()||'#6B7280',border=theme.getPropertyValue('--vms-color-border').trim()||'#CBD5E1',data=[24,38,19],labels=['Площадка A','Площадка B','Площадка C'];
 const svg=el('svg',{viewBox:'0 0 480 230','aria-hidden':'true'});
 [0,10,20,30,40].forEach(v=>{const y=190-v*4;svg.append(el('line',{x1:30,x2:465,y1:y,y2:y,stroke:border}));svg.append(el('text',{x:4,y:y+4,fill:muted},String(v)));});
 data.forEach((v,i)=>{const x=72+i*130,y=190-v*4;const r=el('rect',{x,y,width:74,height:v*4,rx:4,fill:primary});r.append(el('title',{},labels[i]+': '+v));svg.append(r);svg.append(el('text',{x:x+37,y:211,'text-anchor':'middle',fill:muted},labels[i]));svg.append(el('text',{x:x+37,y:y-7,'text-anchor':'middle',fill:primary},String(v)));});p.append(svg);}
 function donut(){
-const p=$('chart-donut');p.replaceChildren();const theme=getComputedStyle(document.body);const colors=['--vms-status-in-transit','--vms-status-in-port','--vms-status-maintenance'].map(v=>theme.getPropertyValue(v).trim());const data=[52,28,20],names=['В пути','В порту','Обслуживание'],svg=el('svg',{viewBox:'0 0 480 230','aria-hidden':'true'});let offset=0;
+const p=$('chart-donut');p.replaceChildren();const theme=getComputedStyle(document.body);const colors=['--vms-status-in-transit','--vms-status-in-port','--vms-status-maintenance'].map(v=>theme.getPropertyValue(v).trim());const data=[52,28,20],names=['Активен','Ожидание','Обслуживание'],svg=el('svg',{viewBox:'0 0 480 230','aria-hidden':'true'});let offset=0;
 data.forEach((v,i)=>{const c=el('circle',{cx:240,cy:112,r:75,fill:'none',stroke:colors[i],'stroke-width':32,'stroke-dasharray':`${v*4.71239} ${471.239-v*4.71239}`,'stroke-dashoffset':-offset*4.71239,transform:'rotate(-90 240 112)'});c.append(el('title',{},names[i]+': '+v));svg.append(c);offset+=v;});
 svg.append(el('text',{x:240,y:108,'text-anchor':'middle',class:'vms-chart-total',fill:theme.getPropertyValue('--vms-color-text').trim()},'100'));
 svg.append(el('text',{x:240,y:130,'text-anchor':'middle',fill:theme.getPropertyValue('--vms-color-muted').trim()},'всего'));p.append(svg);}

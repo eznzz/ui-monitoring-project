@@ -1,12 +1,12 @@
 {
   "version": "1.0.0-rc",
-  "source_repository": "eznzz/UI-components-vms",
-  "source_commit": "921015d80d9503a377c28255c180cc777cddded6",
+  "source_repository": "eznzz/UMDS-kit",
+  "source_commit": "77a17f3e91f90386e5e3f4cd3409de5f107afb75",
   "distribution": "vendored-local",
   "files": [
     {
       "path": "components/advanced-demo.js",
-      "git_blob_sha": "9976f286c278f3355df1f14bbf43483d88474d32"
+      "git_blob_sha": "cc651af38d07e73098e2b49de79ac7625fe8bda7"
     },
     {
       "path": "components/advanced.css",
@@ -30,11 +30,11 @@
     },
     {
       "path": "components/catalog.css",
-      "git_blob_sha": "320bca459a54e978bbbb427392257b6877cfedf0"
+      "git_blob_sha": "2b86692c9a596ad03896b80a15271a7de4d1b1d8"
     },
     {
       "path": "components/catalog.js",
-      "git_blob_sha": "529827fec2f67c227731a1611394202ccf1e5fb2"
+      "git_blob_sha": "e438f619e0ee5889dd48c2fda297428ffc5f2090"
     },
     {
       "path": "components/charts.css",
@@ -42,7 +42,7 @@
     },
     {
       "path": "components/charts.js",
-      "git_blob_sha": "108f33da5659cebe94224fd66ca38ad2c85a6f6c"
+      "git_blob_sha": "a6c7be8a8db4d03cbd3fcbcae8b24614c0cae110"
     },
     {
       "path": "components/essentials.css",
@@ -159,5 +159,6 @@
     "modules/shared/confirm.js",
     "modules/auth/login.css"
   ],
-  "notes": "Existing third-party fonts and icons use CDNs; VMS library code is local. No Git submodule or runtime GitHub dependency."
+  "notes": "Existing third-party fonts and icons use CDNs; Universal Monitoring Design System Kit library code is local. No Git submodule or runtime GitHub dependency.",
+  "name": "Universal Monitoring Design System Kit"
 }

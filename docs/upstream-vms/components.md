@@ -1,4 +1,4 @@
-# Component Standards — VMS v0.5
+# Component Standards — Universal Monitoring Design System Kit v0.5
 
 All interactive components must support visible keyboard focus, semantic HTML, and readable text in both themes. The demos are examples, not production-certified accessibility implementations.
 
@@ -27,7 +27,7 @@ All interactive components must support visible keyboard focus, semantic HTML, a
 - Set the mixed state via `HTMLInputElement.indeterminate`; clicking resolves it to a binary value.
 
 ## Global rules
-- Shared colors and input sizes: [`tokens/tokens.css`](https://github.com/eznzz/UI-components-vms/blob/921015d80d9503a377c28255c180cc777cddded6/tokens/tokens.css).
+- Shared colors and input sizes: [`tokens/tokens.css`](../../tokens/tokens.css).
 - Mouse and keyboard interactions should preserve semantic focus behavior.
 - Validate contrast combinations and target sizes before claiming WCAG conformance.
 - Check both light and dark modes and reduced-motion preferences.
@@ -37,12 +37,12 @@ Component-level automated tests, responsive touch target auditing, validation pa
 
 
 ## Data Table — v0.6
-- Columns: selection, vessel name, IMO, status, last update.
+- Columns: selection, object name, identifier, status, last update.
 - Supported: client-side search, status filter, ascending/descending sort, selection and pagination (four rows per page).
 - Accessible table semantics: headers, caption, live result count, labeled checkboxes, selected sort direction.
 - The horizontal scroll area is keyboard-focusable on narrow layouts.
 - Empty filtered results display an explicit empty state.
-- All records are fictional demonstration data, not a live vessel feed.
+- All records are fictional demonstration data, not a live monitoring feed.
 - Selection persists when filters or pages change; select-all applies only to the current visible page.
 - Out of scope: server-side fetching, bulk action execution, virtualization, persisted sorting and data export.
 
@@ -65,7 +65,7 @@ Component-level automated tests, responsive touch target auditing, validation pa
 ## Essential Components — v0.6.4
 - Search & Filters: independent input, native select, reset button, live filter summary. This is a reusable UI demo; it does not alter the Data Table filters.
 - Date Range: native date controls with mutually restricted date bounds. Date validation should also happen on form submission.
-- Status Badge: semantic colored dots plus descriptive labels; vessel states reuse the Data Table tokens.
+- Status Badge: semantic colored dots plus descriptive labels; demo object states reuse the Data Table tokens.
 - Switch & Radio: labeled native inputs, keyboard operation and live state description.
 - Alert & Inline Validation: persistent information/warning messages and a minimal code-length demonstration; validate again on the backend in real products.
 - Tooltip: hover and keyboard focus support; use for supplementary explanation only.

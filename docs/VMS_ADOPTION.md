@@ -1,6 +1,6 @@
-# VMS adoption — Monitoring Project
+# Universal Monitoring Design System Kit adoption — Monitoring Project
 
-Upstream: [UI-components-vms, PR #3](https://github.com/eznzz/UI-components-vms/pull/3), [pinned revision](https://github.com/eznzz/UI-components-vms/blob/921015d80d9503a377c28255c180cc777cddded6/README.md), v1.0 RC.
+Upstream: [Universal Monitoring Design System Kit, PR #4](https://github.com/eznzz/UMDS-kit/pull/4), [pinned revision](https://github.com/eznzz/UMDS-kit/blob/77a17f3e91f90386e5e3f4cd3409de5f107afb75/README.md), v1.0 RC.
 Consumer baseline: `8788003167b1289c94e74d1732e59da97cc5690b`.
 Increment A merged in PR #19. Increment B adopts the pinned token file and selected shared mp typography/spacing roles. No module behavior change.
 
@@ -22,3 +22,6 @@ Pinned tokens are copied byte-for-byte from upstream. All previous token names a
 
 ## Local distribution contract (PR #20)
 The canonical source is maintained independently. Monitoring vendors the reviewed snapshot into its existing local paths; no submodules or runtime upstream fetches. DESIGN_SYSTEM_VERSION.json records exact files and adapted files; tests/check_vms_snapshot.py verifies Git blob hashes without network. Catalog now includes 17 new components and shared patterns; native date frame and Monitoring branding retained, catalog table uses local horizontal scrolling. Root CSS/JS synchronized. Product module behavior and existing confirmation adapter retained. Product-wide migration to every new primitive is not claimed. Browser CI now includes upstream smoke tests and consumer page-load tests; results pending. Third-party Inter and Font Awesome CDN imports remain, so full offline asset availability is not claimed.
+
+## Approved rebranding synchronization
+Upstream PR #4 merged at 77a17f3e91f90386e5e3f4cd3409de5f107afb75. All four upstream CI jobs passed. This update preserves legacy technical VMS identifiers, maritime business modules and Monitoring Project branding; only the generic catalog examples and design system documentation change. Consumer CI must run again. Existing upstream-vms path remains a compatibility documentation path.

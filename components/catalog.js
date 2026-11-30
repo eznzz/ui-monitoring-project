@@ -4,14 +4,14 @@
 (()=>{
 'use strict';
 const records=[
-{name:'Aurora',imo:'9387421',status:'В пути',updated:'2026-10-10'},
-{name:'Baltic Star',imo:'9283479',status:'В порту',updated:'2026-10-09'},
-{name:'Northern Light',imo:'9418263',status:'Обслуживание',updated:'2026-10-07'},
-{name:'Ocean Pearl',imo:'9176532',status:'В пути',updated:'2026-10-11'},
-{name:'Vega',imo:'9531827',status:'В порту',updated:'2026-10-08'},
-{name:'Seabird',imo:'9642138',status:'В пути',updated:'2026-10-12'},
-{name:'Arctic Dawn',imo:'9003456',status:'Обслуживание',updated:'2026-10-03'},
-{name:'Atlantic Hope',imo:'9127348',status:'В порту',updated:'2026-10-06'}
+{name:'Aurora',id:'9387421',status:'Активен',updated:'2026-10-10'},
+{name:'Station B',id:'9283479',status:'Ожидание',updated:'2026-10-09'},
+{name:'Gateway C',id:'9418263',status:'Обслуживание',updated:'2026-10-07'},
+{name:'Sensor D',id:'9176532',status:'Активен',updated:'2026-10-11'},
+{name:'Vega',id:'9531827',status:'Ожидание',updated:'2026-10-08'},
+{name:'Node F',id:'9642138',status:'Активен',updated:'2026-10-12'},
+{name:'Terminal G',id:'9003456',status:'Обслуживание',updated:'2026-10-03'},
+{name:'Device H',id:'9127348',status:'Ожидание',updated:'2026-10-06'}
 ];
 const pageSize=4,selected=new Set();let page=0,sortKey='name',sortDir=1;
 const byId=id=>document.getElementById(id);
@@ -19,7 +19,7 @@ const tbody=byId('table-body'),all=byId('table-select-all');
 const search=byId('table-search'),filter=byId('table-status');
 const sorted=()=>{
  const term=search.value.toLocaleLowerCase('ru').trim(),status=filter.value;
- return records.filter(r=>(!status||r.status===status)&&(!term||r.name.toLocaleLowerCase('ru').includes(term)||r.imo.includes(term))).sort((a,b)=>sortDir*String(a[sortKey]).localeCompare(String(b[sortKey]),'ru'));
+ return records.filter(r=>(!status||r.status===status)&&(!term||r.name.toLocaleLowerCase('ru').includes(term)||r.id.includes(term))).sort((a,b)=>sortDir*String(a[sortKey]).localeCompare(String(b[sortKey]),'ru'));
 };
 const pager=window.VMSBasic.pagination(byId('table-pagination'),{total:records.length,pageSize,labels:{previous:'Предыдущая страница',next:'Следующая страница',page:n=>'Страница '+n,range:(a,b,t)=>a+'–'+b+' / '+t},onChange:n=>{page=n-1;render(true);}});
 function render(fromPager=false){
@@ -30,10 +30,10 @@ function render(fromPager=false){
  visible.forEach(row=>{
  const tr=document.createElement('tr');
  const selection=document.createElement('td');const checkbox=document.createElement('input');
- checkbox.type='checkbox';checkbox.checked=selected.has(row.imo);checkbox.setAttribute('aria-label','Выбрать судно '+row.name);
- checkbox.addEventListener('change',()=>{checkbox.checked?selected.add(row.imo):selected.delete(row.imo);syncSelection(visible);});
+ checkbox.type='checkbox';checkbox.checked=selected.has(row.id);checkbox.setAttribute('aria-label','Выбрать объект '+row.name);
+ checkbox.addEventListener('change',()=>{checkbox.checked?selected.add(row.id):selected.delete(row.id);syncSelection(visible);});
  selection.append(checkbox);tr.append(selection);
- for(const key of ['name','imo','status','updated']){
+ for(const key of ['name','id','status','updated']){
   const td=document.createElement('td');
   if(key==='status'){const span=document.createElement('span');span.className='table-status-pill';span.dataset.status=row[key];span.textContent=row[key];td.append(span);}
   else td.textContent=row[key];
@@ -52,14 +52,14 @@ function render(fromPager=false){
  });
 }
 function syncSelection(visible){
- const checked=visible.filter(r=>selected.has(r.imo)).length;
+ const checked=visible.filter(r=>selected.has(r.id)).length;
  all.checked=visible.length>0&&checked===visible.length;
  all.indeterminate=checked>0&&checked<visible.length;
  all.disabled=!visible.length;
  byId('table-selection').textContent='Выбрано строк: '+selected.size;
 }
 [search,filter].forEach(el=>el.addEventListener(el===search?'input':'change',()=>{page=0;render();}));
-all.addEventListener('change',()=>{sorted().slice(page*pageSize,(page+1)*pageSize).forEach(r=>all.checked?selected.add(r.imo):selected.delete(r.imo));render();});
+all.addEventListener('change',()=>{sorted().slice(page*pageSize,(page+1)*pageSize).forEach(r=>all.checked?selected.add(r.id):selected.delete(r.id));render();});
 document.querySelectorAll('[data-sort]').forEach(button=>button.addEventListener('click',()=>{
  const next=button.dataset.sort;sortDir=next===sortKey?-sortDir:1;sortKey=next;page=0;render();
 }));
