@@ -7,3 +7,5 @@ Read applicable architecture decisions in architecture/ and module documentation
 Use canonical VMS standards for new UI; do not introduce duplicate components or hard-coded visual values. Do not assume upstream components are locally installed: check actual imports and implementation. Do not import catalog-only demos, overwrite mobile.css, remove existing mobile card behavior or replace shared adapters without a reviewed migration. Preserve native date control fixes. Document exceptions, affected modules, tests and limitations. Never claim upstream tests establish consumer compatibility or WCAG compliance.
 
 Pinned upstream: 921015d80d9503a377c28255c180cc777cddded6. See [adoption plan](docs/VMS_ADOPTION.md).
+
+Sync approved upstream snapshots into local paths; verify DESIGN_SYSTEM_VERSION.json with tests/check_vms_snapshot.py. Keep consumer adapters separate; do not edit exact snapshot files locally without an upstream update. Catalog mobile table mode now follows canonical horizontal scrolling; existing product mobile cards remain until reviewed migration.

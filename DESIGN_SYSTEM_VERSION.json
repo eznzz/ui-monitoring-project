@@ -1,0 +1,163 @@
+{
+  "version": "1.0.0-rc",
+  "source_repository": "eznzz/UI-components-vms",
+  "source_commit": "921015d80d9503a377c28255c180cc777cddded6",
+  "distribution": "vendored-local",
+  "files": [
+    {
+      "path": "components/advanced-demo.js",
+      "git_blob_sha": "9976f286c278f3355df1f14bbf43483d88474d32"
+    },
+    {
+      "path": "components/advanced.css",
+      "git_blob_sha": "9d6c9791885a2ee0324a4c0d45a2cbfef47506c8"
+    },
+    {
+      "path": "components/advanced.js",
+      "git_blob_sha": "68a20fcaca677356c015dd67376b27e59e243119"
+    },
+    {
+      "path": "components/basic-demo.js",
+      "git_blob_sha": "25383194a456494915e88cf337c6857b3697032e"
+    },
+    {
+      "path": "components/basic.css",
+      "git_blob_sha": "b65643fbc3f67cfa5113407b574262946fb54d6a"
+    },
+    {
+      "path": "components/basic.js",
+      "git_blob_sha": "ca364d08603220f6c7856cba952ed4b64f7b7690"
+    },
+    {
+      "path": "components/catalog.css",
+      "git_blob_sha": "320bca459a54e978bbbb427392257b6877cfedf0"
+    },
+    {
+      "path": "components/catalog.js",
+      "git_blob_sha": "529827fec2f67c227731a1611394202ccf1e5fb2"
+    },
+    {
+      "path": "components/charts.css",
+      "git_blob_sha": "89f380f3205c3485e9d0afbf75e36608c941810a"
+    },
+    {
+      "path": "components/charts.js",
+      "git_blob_sha": "108f33da5659cebe94224fd66ca38ad2c85a6f6c"
+    },
+    {
+      "path": "components/essentials.css",
+      "git_blob_sha": "0fccc033429b1349ef19439e7c48b389541998de"
+    },
+    {
+      "path": "components/essentials.js",
+      "git_blob_sha": "34e513ce7f6a08f3fd6bef7669cbdc9b44bc1311"
+    },
+    {
+      "path": "components/files-demo.js",
+      "git_blob_sha": "1f1fdf086b64748903ac78c0d18a37bb3613c41d"
+    },
+    {
+      "path": "components/files.css",
+      "git_blob_sha": "d2a256d1b3a7160b1723193004ed12bed4c29577"
+    },
+    {
+      "path": "components/files.js",
+      "git_blob_sha": "861a279240e4f660b3692db322754cc08361fbfc"
+    },
+    {
+      "path": "components/interaction-demo.js",
+      "git_blob_sha": "e5fa0037b813a034960723716ac640e0166e6ea1"
+    },
+    {
+      "path": "components/interaction.css",
+      "git_blob_sha": "ab2e226fa588438b1189e3b52519aed8432c26ac"
+    },
+    {
+      "path": "components/interaction.js",
+      "git_blob_sha": "f274c3efddb42d30977cb7f6a43e91e1f9021f2f"
+    },
+    {
+      "path": "components/patterns-demo.js",
+      "git_blob_sha": "f48ae951388ef8bc8f608633471e887f3b58050a"
+    },
+    {
+      "path": "components/patterns.css",
+      "git_blob_sha": "7f47d660b9e3c90126ad5bb1daf0b3b6da158843"
+    },
+    {
+      "path": "components/patterns.js",
+      "git_blob_sha": "eb51fd68142251aa172af47c8050c9fa85df4414"
+    },
+    {
+      "path": "components/structural-demo.js",
+      "git_blob_sha": "d5ae4fbd878597af115d8a9fb22fc68a4a4f7312"
+    },
+    {
+      "path": "components/structural.css",
+      "git_blob_sha": "2c3be1b999b318cdb09d71d4090f3a2930d5df93"
+    },
+    {
+      "path": "components/structural.js",
+      "git_blob_sha": "64d26d7effdf3f9cfc2fd489e8917f173dbfaff7"
+    },
+    {
+      "path": "components/system-demo.js",
+      "git_blob_sha": "9263f9494fe32dae0974564fc7c933502a6a9abf"
+    },
+    {
+      "path": "components/system.css",
+      "git_blob_sha": "4fac68bc8abffafbd3906a3d34e447c417c56ff7"
+    },
+    {
+      "path": "playwright.config.cjs",
+      "git_blob_sha": "8fe0116363d8e3e3094948879ede6ca0d10e9584"
+    },
+    {
+      "path": "script.js",
+      "git_blob_sha": "489eb3458b79e93d25d0b21b7ff122820b9fb683"
+    },
+    {
+      "path": "style.css",
+      "git_blob_sha": "1ea2b513b2bf67d244963e4aafcb3996fd2b0f38"
+    },
+    {
+      "path": "tests/advanced.test.cjs",
+      "git_blob_sha": "d2808defb912233bbf5a8f19cc52e8146fdf4490"
+    },
+    {
+      "path": "tests/basic.test.cjs",
+      "git_blob_sha": "36e86387653f212f81b8d378dfb4efb89dd47ceb"
+    },
+    {
+      "path": "tests/files.test.cjs",
+      "git_blob_sha": "30a2403d3a9ba1327fc178c01b5d0e3d371a5256"
+    },
+    {
+      "path": "tokens/tokens.css",
+      "git_blob_sha": "6b091ceb68252e75fc365fcf37e5cef7c48ebd79"
+    }
+  ],
+  "adapted_files": [
+    {
+      "path": "components/index.html",
+      "reason": "Monitoring brand and native date frame, local mobile adapter"
+    },
+    {
+      "path": "index.html",
+      "reason": "Monitoring dashboard branding and local paths"
+    },
+    {
+      "path": "tests/browser.spec.cjs",
+      "reason": "Additional consumer smoke tests"
+    }
+  ],
+  "consumer_adapters": [
+    "mobile.css",
+    "components/monitoring-adapter.css",
+    "modules/shared/ui.css",
+    "modules/shared/template.css",
+    "modules/shared/confirm.js",
+    "modules/auth/login.css"
+  ],
+  "notes": "Existing third-party fonts and icons use CDNs; VMS library code is local. No Git submodule or runtime GitHub dependency."
+}
