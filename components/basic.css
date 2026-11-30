@@ -1,38 +1,38 @@
 /* v0.7.0 — standalone basic controls; load after tokens.css. */
-.vms-breadcrumbs,.vms-textarea-field,.vms-chip-group,.vms-progress,.vms-pagination{font-family:var(--vms-font-body);font-size:var(--vms-type-body-size);line-height:var(--vms-type-body-line);color:var(--vms-color-text);min-width:0;box-sizing:border-box}
-.vms-breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--vms-space-2);list-style:none;margin:0;padding:0}
-.vms-breadcrumbs li{display:flex;align-items:center;gap:var(--vms-space-2);min-width:0;overflow-wrap:anywhere}
-.vms-breadcrumbs li:not(:first-child)::before{content:"/";color:var(--vms-color-muted)}
-.vms-breadcrumbs a{color:var(--vms-color-primary);text-decoration:underline;text-underline-offset:2px}
-.vms-breadcrumbs [aria-current=page]{font-weight:var(--vms-weight-semibold)}
-.vms-textarea-field{display:grid;gap:var(--vms-space-2)}
-.vms-textarea-field label{font-size:var(--vms-type-label-size);font-weight:var(--vms-type-label-weight);line-height:var(--vms-type-label-line)}
-.vms-textarea{box-sizing:border-box;width:100%;min-width:0;min-height:6rem;resize:vertical;padding:var(--vms-space-3);border:1px solid var(--vms-color-border);border-radius:var(--vms-radius-control);background:var(--vms-color-input-bg);color:var(--vms-color-text);font-family:inherit;font-size:var(--vms-type-input-size);font-weight:var(--vms-type-input-weight);line-height:var(--vms-type-input-line)}
-.vms-textarea::placeholder{color:var(--vms-color-muted)}
-.vms-textarea[aria-invalid=true]{border-color:var(--vms-color-error)}
-.vms-textarea:disabled,.vms-textarea[readonly]{background:var(--vms-color-input-disabled-bg)}
-.vms-textarea:disabled{color:var(--vms-color-disabled-text);cursor:not-allowed}
-.vms-textarea-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--vms-space-2);font-size:var(--vms-type-caption-size);line-height:var(--vms-type-caption-line);color:var(--vms-color-muted)}
-.vms-textarea-error{color:var(--vms-color-error)}
-.vms-chip-group{display:flex;flex-wrap:wrap;gap:var(--vms-space-2)}
-.vms-chip{display:inline-flex;align-items:center;gap:var(--vms-space-1);max-width:100%;min-height:var(--vms-control-sm);padding:var(--vms-space-1) var(--vms-space-3);border:1px solid var(--vms-color-border);border-radius:var(--vms-radius-pill);background:var(--vms-color-surface);color:var(--vms-color-text);font:inherit;font-size:var(--vms-type-badge-size);font-weight:var(--vms-type-badge-weight);line-height:var(--vms-type-badge-line);box-sizing:border-box;overflow-wrap:anywhere}
-button.vms-chip,.vms-chip-remove{cursor:pointer}
-button.vms-chip[aria-pressed=true]{background:var(--vms-color-selected-bg);border-color:var(--vms-color-primary);color:var(--vms-color-primary)}
-.vms-chip-remove{border:0;background:transparent;color:inherit;font:inherit;font-size:var(--vms-icon-sm);min-width:var(--vms-icon-lg);min-height:var(--vms-icon-lg);padding:0}
-.vms-chip:disabled{cursor:not-allowed;opacity:.65}
-.vms-progress{display:grid;gap:var(--vms-space-2)}
-.vms-progress-head{display:flex;justify-content:space-between;gap:var(--vms-space-2);flex-wrap:wrap}
-.vms-progress progress{display:block;width:100%;height:var(--vms-space-2);appearance:none;border:0;border-radius:var(--vms-radius-pill);overflow:hidden;background:var(--vms-color-input-disabled-bg);accent-color:var(--vms-color-primary)}
-.vms-progress progress::-webkit-progress-bar{background:var(--vms-color-input-disabled-bg);border-radius:var(--vms-radius-pill)}
-.vms-progress progress::-webkit-progress-value{background:var(--vms-color-primary);border-radius:var(--vms-radius-pill)}
-.vms-progress progress::-moz-progress-bar{background:var(--vms-color-primary);border-radius:var(--vms-radius-pill)}
+.umds-breadcrumbs,.umds-textarea-field,.umds-chip-group,.umds-progress,.umds-pagination{font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);line-height:var(--umds-type-body-line);color:var(--umds-color-text);min-width:0;box-sizing:border-box}
+.umds-breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--umds-space-2);list-style:none;margin:0;padding:0}
+.umds-breadcrumbs li{display:flex;align-items:center;gap:var(--umds-space-2);min-width:0;overflow-wrap:anywhere}
+.umds-breadcrumbs li:not(:first-child)::before{content:"/";color:var(--umds-color-muted)}
+.umds-breadcrumbs a{color:var(--umds-color-primary);text-decoration:underline;text-underline-offset:2px}
+.umds-breadcrumbs [aria-current=page]{font-weight:var(--umds-weight-semibold)}
+.umds-textarea-field{display:grid;gap:var(--umds-space-2)}
+.umds-textarea-field label{font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line)}
+.umds-textarea{box-sizing:border-box;width:100%;min-width:0;min-height:6rem;resize:vertical;padding:var(--umds-space-3);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-control);background:var(--umds-color-input-bg);color:var(--umds-color-text);font-family:inherit;font-size:var(--umds-type-input-size);font-weight:var(--umds-type-input-weight);line-height:var(--umds-type-input-line)}
+.umds-textarea::placeholder{color:var(--umds-color-muted)}
+.umds-textarea[aria-invalid=true]{border-color:var(--umds-color-error)}
+.umds-textarea:disabled,.umds-textarea[readonly]{background:var(--umds-color-input-disabled-bg)}
+.umds-textarea:disabled{color:var(--umds-color-disabled-text);cursor:not-allowed}
+.umds-textarea-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--umds-space-2);font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);color:var(--umds-color-muted)}
+.umds-textarea-error{color:var(--umds-color-error)}
+.umds-chip-group{display:flex;flex-wrap:wrap;gap:var(--umds-space-2)}
+.umds-chip{display:inline-flex;align-items:center;gap:var(--umds-space-1);max-width:100%;min-height:var(--umds-control-sm);padding:var(--umds-space-1) var(--umds-space-3);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-pill);background:var(--umds-color-surface);color:var(--umds-color-text);font:inherit;font-size:var(--umds-type-badge-size);font-weight:var(--umds-type-badge-weight);line-height:var(--umds-type-badge-line);box-sizing:border-box;overflow-wrap:anywhere}
+button.umds-chip,.umds-chip-remove{cursor:pointer}
+button.umds-chip[aria-pressed=true]{background:var(--umds-color-selected-bg);border-color:var(--umds-color-primary);color:var(--umds-color-primary)}
+.umds-chip-remove{border:0;background:transparent;color:inherit;font:inherit;font-size:var(--umds-icon-sm);min-width:var(--umds-icon-lg);min-height:var(--umds-icon-lg);padding:0}
+.umds-chip:disabled{cursor:not-allowed;opacity:.65}
+.umds-progress{display:grid;gap:var(--umds-space-2)}
+.umds-progress-head{display:flex;justify-content:space-between;gap:var(--umds-space-2);flex-wrap:wrap}
+.umds-progress progress{display:block;width:100%;height:var(--umds-space-2);appearance:none;border:0;border-radius:var(--umds-radius-pill);overflow:hidden;background:var(--umds-color-input-disabled-bg);accent-color:var(--umds-color-primary)}
+.umds-progress progress::-webkit-progress-bar{background:var(--umds-color-input-disabled-bg);border-radius:var(--umds-radius-pill)}
+.umds-progress progress::-webkit-progress-value{background:var(--umds-color-primary);border-radius:var(--umds-radius-pill)}
+.umds-progress progress::-moz-progress-bar{background:var(--umds-color-primary);border-radius:var(--umds-radius-pill)}
 /* Static indeterminate treatment: no motion dependency. */
-.vms-progress progress:not([value]){appearance:auto;height:var(--vms-space-3)}
-.vms-pagination{display:flex;flex-wrap:wrap;align-items:center;gap:var(--vms-space-2)}
-.vms-pagination button{font:inherit;min-width:var(--vms-control-sm);min-height:var(--vms-control-sm);padding:var(--vms-space-1) var(--vms-space-2);border:1px solid var(--vms-color-border);border-radius:var(--vms-radius-control);background:var(--vms-color-surface);color:var(--vms-color-text);cursor:pointer}
-.vms-pagination button[aria-current=page]{background:var(--vms-color-primary);color:var(--vms-color-on-primary);border-color:var(--vms-color-primary)}
-.vms-pagination button:disabled{color:var(--vms-color-disabled-text);background:var(--vms-color-input-disabled-bg);cursor:not-allowed}
-.vms-pagination button:not(:disabled):not([aria-current]):hover,button.vms-chip:not(:disabled):hover{border-color:var(--vms-color-primary)}
-.vms-pagination-status{flex-basis:100%;font-size:var(--vms-type-caption-size);color:var(--vms-color-muted)}
-.vms-breadcrumbs a:focus-visible,.vms-textarea:focus-visible,.vms-chip:focus-visible,.vms-chip-remove:focus-visible,.vms-pagination button:focus-visible{outline:2px solid var(--vms-color-focus);outline-offset:2px}
-@media(pointer:coarse){.vms-textarea{font-size:var(--vms-type-mobile-input-size);line-height:var(--vms-type-mobile-input-line)}.vms-pagination button,button.vms-chip,.vms-chip-remove,.vms-breadcrumbs a{min-height:var(--vms-touch-target);min-width:var(--vms-touch-target)}.vms-breadcrumbs a{display:inline-flex;align-items:center}}
+.umds-progress progress:not([value]){appearance:auto;height:var(--umds-space-3)}
+.umds-pagination{display:flex;flex-wrap:wrap;align-items:center;gap:var(--umds-space-2)}
+.umds-pagination button{font:inherit;min-width:var(--umds-control-sm);min-height:var(--umds-control-sm);padding:var(--umds-space-1) var(--umds-space-2);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-control);background:var(--umds-color-surface);color:var(--umds-color-text);cursor:pointer}
+.umds-pagination button[aria-current=page]{background:var(--umds-color-primary);color:var(--umds-color-on-primary);border-color:var(--umds-color-primary)}
+.umds-pagination button:disabled{color:var(--umds-color-disabled-text);background:var(--umds-color-input-disabled-bg);cursor:not-allowed}
+.umds-pagination button:not(:disabled):not([aria-current]):hover,button.umds-chip:not(:disabled):hover{border-color:var(--umds-color-primary)}
+.umds-pagination-status{flex-basis:100%;font-size:var(--umds-type-caption-size);color:var(--umds-color-muted)}
+.umds-breadcrumbs a:focus-visible,.umds-textarea:focus-visible,.umds-chip:focus-visible,.umds-chip-remove:focus-visible,.umds-pagination button:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
+@media(pointer:coarse){.umds-textarea{font-size:var(--umds-type-mobile-input-size);line-height:var(--umds-type-mobile-input-line)}.umds-pagination button,button.umds-chip,.umds-chip-remove,.umds-breadcrumbs a{min-height:var(--umds-touch-target);min-width:var(--umds-touch-target)}.umds-breadcrumbs a{display:inline-flex;align-items:center}}

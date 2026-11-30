@@ -25,3 +25,6 @@ The canonical source is maintained independently. Monitoring vendors the reviewe
 
 ## Approved rebranding synchronization
 Upstream PR #4 merged at 77a17f3e91f90386e5e3f4cd3409de5f107afb75. All four upstream CI jobs passed. This update preserves legacy technical VMS identifiers, maritime business modules and Monitoring Project branding; only the generic catalog examples and design system documentation change. Consumer CI must run again. Existing upstream-vms path remains a compatibility documentation path.
+
+## Core-only pilot
+Pinned 3fa101acfcae1b292bea5e927e359d6a90fe6b51; upstream run 46414228597 Core passed; Map explicitly excluded. Draft trial, consumer CI and visual approval pending. Local native date frames, branding, mobile adapters, business modules and permissions retained. Compatibility alias stylesheet imported locally.

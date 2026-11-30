@@ -6,6 +6,6 @@ Read applicable architecture decisions in architecture/ and module documentation
 
 Use canonical Universal Monitoring Design System Kit standards for new UI; do not introduce duplicate components or hard-coded visual values. Do not assume upstream components are locally installed: check actual imports and implementation. Do not import catalog-only demos, overwrite mobile.css, remove existing mobile card behavior or replace shared adapters without a reviewed migration. Preserve native date control fixes. Document exceptions, affected modules, tests and limitations. Never claim upstream tests establish consumer compatibility or WCAG compliance.
 
-Pinned upstream: 77a17f3e91f90386e5e3f4cd3409de5f107afb75. See [adoption plan](docs/VMS_ADOPTION.md).
+Core pilot pinned upstream: 3fa101acfcae1b292bea5e927e359d6a90fe6b51. Map excluded; no release approval. See [adoption plan](docs/VMS_ADOPTION.md).
 
 Sync approved upstream snapshots into local paths; verify DESIGN_SYSTEM_VERSION.json with tests/check_vms_snapshot.py. Keep consumer adapters separate; do not edit exact snapshot files locally without an upstream update. Catalog mobile table mode now follows canonical horizontal scrolling; existing product mobile cards remain until reviewed migration.

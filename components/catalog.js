@@ -1,4 +1,4 @@
-(()=>{'use strict';const key='vms-theme';const toggle=document.getElementById('theme-toggle');const label=document.getElementById('theme-label');const status=document.getElementById('button-feedback');function theme(dark){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-pressed',String(dark));label.textContent=dark?'Светлая тема':'Тёмная тема'}let stored=null;try{stored=localStorage.getItem(key)}catch(_){}theme(stored==='dark'||(stored!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches));toggle.addEventListener('click',()=>{const d=!document.body.classList.contains('dark');theme(d);try{localStorage.setItem(key,d?'dark':'light')}catch(_){}});window.addEventListener('storage',e=>{if(e.key===key)theme(e.newValue==='dark')});document.querySelectorAll('#buttons .button:not(:disabled)').forEach(btn=>btn.addEventListener('click',()=>status.textContent='Нажата кнопка: '+btn.textContent.trim()));document.getElementById('status').addEventListener('change',e=>document.getElementById('status-preview').textContent=e.target.value?'Выбрано: '+e.target.value:'Выбор не сделан.');const check=document.getElementById('notifications');check.addEventListener('change',()=>document.getElementById('check-preview').textContent=check.checked?'Уведомления включены.':'Уведомления отключены.');const partial=document.getElementById('partial');if(partial){partial.indeterminate=true;partial.addEventListener('change',()=>{partial.indeterminate=false;});}})();
+(()=>{'use strict';const key='umds-theme';const toggle=document.getElementById('theme-toggle');const label=document.getElementById('theme-label');const status=document.getElementById('button-feedback');function theme(dark){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-pressed',String(dark));label.textContent=dark?'Светлая тема':'Тёмная тема'}let stored=null;try{stored=localStorage.getItem(key)||localStorage.getItem('vms-theme')}catch(_){}theme(stored==='dark'||(stored!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches));try{localStorage.setItem(key,document.body.classList.contains('dark')?'dark':'light')}catch(_){};toggle.addEventListener('click',()=>{const d=!document.body.classList.contains('dark');theme(d);try{localStorage.setItem(key,d?'dark':'light');localStorage.setItem('vms-theme',d?'dark':'light')}catch(_){}});window.addEventListener('storage',e=>{if(e.key===key||e.key==='vms-theme')theme(e.newValue==='dark')});document.querySelectorAll('#buttons .button:not(:disabled)').forEach(btn=>btn.addEventListener('click',()=>status.textContent='Нажата кнопка: '+btn.textContent.trim()));document.getElementById('status').addEventListener('change',e=>document.getElementById('status-preview').textContent=e.target.value?'Выбрано: '+e.target.value:'Выбор не сделан.');const check=document.getElementById('notifications');check.addEventListener('change',()=>document.getElementById('check-preview').textContent=check.checked?'Уведомления включены.':'Уведомления отключены.');const partial=document.getElementById('partial');if(partial){partial.indeterminate=true;partial.addEventListener('change',()=>{partial.indeterminate=false;});}})();
 
 /* v0.6 Data Table — no backend, demonstrational records. */
 (()=>{
@@ -21,7 +21,7 @@ const sorted=()=>{
  const term=search.value.toLocaleLowerCase('ru').trim(),status=filter.value;
  return records.filter(r=>(!status||r.status===status)&&(!term||r.name.toLocaleLowerCase('ru').includes(term)||r.id.includes(term))).sort((a,b)=>sortDir*String(a[sortKey]).localeCompare(String(b[sortKey]),'ru'));
 };
-const pager=window.VMSBasic.pagination(byId('table-pagination'),{total:records.length,pageSize,labels:{previous:'Предыдущая страница',next:'Следующая страница',page:n=>'Страница '+n,range:(a,b,t)=>a+'–'+b+' / '+t},onChange:n=>{page=n-1;render(true);}});
+const pager=window.UMDSBasic.pagination(byId('table-pagination'),{total:records.length,pageSize,labels:{previous:'Предыдущая страница',next:'Следующая страница',page:n=>'Страница '+n,range:(a,b,t)=>a+'–'+b+' / '+t},onChange:n=>{page=n-1;render(true);}});
 function render(fromPager=false){
  const rows=sorted(),pageCount=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.min(page,pageCount-1);
  const visible=rows.slice(page*pageSize,(page+1)*pageSize);
@@ -70,7 +70,7 @@ render();
 /* v0.6.3 Advanced components */
 (()=>{
 'use strict';
-const tabs=[...document.querySelectorAll('.vms-tab')];
+const tabs=[...document.querySelectorAll('.umds-tab')];
 function activate(index,moveFocus=false){
  tabs.forEach((tab,i)=>{
   const active=i===index;
@@ -97,13 +97,13 @@ if(dialog && open){
  open.addEventListener('click',()=>dialog.showModal());
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close('cancel');});
 }
-const region=document.getElementById('vms-toast-region');
+const region=document.getElementById('umds-toast-region');
 const texts={success:'Действие выполнено успешно.',error:'Не удалось выполнить действие.',info:'Это информационное уведомление.'};
 document.querySelectorAll('[data-toast]').forEach(btn=>btn.addEventListener('click',()=>{
  const kind=btn.dataset.toast;
- const toast=document.createElement('div');toast.className='vms-toast';toast.dataset.kind=kind;
+ const toast=document.createElement('div');toast.className='umds-toast';toast.dataset.kind=kind;
  const description=document.createElement('p');description.textContent=texts[kind];
- const close=document.createElement('button');close.type='button';close.className='vms-toast-close';close.setAttribute('aria-label','Закрыть уведомление');close.textContent='×';
+ const close=document.createElement('button');close.type='button';close.className='umds-toast-close';close.setAttribute('aria-label','Закрыть уведомление');close.textContent='×';
  close.addEventListener('click',()=>toast.remove());
  toast.append(description,close);region.append(toast);
  setTimeout(()=>toast.remove(),7000);
