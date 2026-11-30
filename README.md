@@ -1,5 +1,7 @@
 # Monitoring Project Design System
 
+**UI standard:** [VMS v1.0 RC — approved upstream](docs/DESIGN_SYSTEM_CONSTITUTION.md). Monitoring Project consumes the canonical UI-components-vms standard. This adoption is documentation-only; the existing local catalog and runtime assets remain unchanged. See [adoption plan](docs/VMS_ADOPTION.md).
+
 A lightweight, framework-free dashboard template and a growing design system for enterprise interfaces.
 
 ## Preview
@@ -49,7 +51,7 @@ Documented variants, sizes and states for Button, Text Field, Select and Checkbo
 
 ## Shared token architecture
 
-Both the Dashboard and the component catalog import [`tokens/tokens.css`](tokens/tokens.css) as the single source of truth for light/dark colors, focus, and input dimensions. Component-specific CSS remains separate. See [Foundations](docs/foundations.md) for the canonical token table.
+Both the Dashboard and the component catalog import [`tokens/tokens.css`](tokens/tokens.css) as the current local runtime source for light/dark colors, focus, and input dimensions. Component-specific CSS remains separate. See [Foundations](docs/foundations.md) for the currently installed token table.
 
 ## Run locally
 
