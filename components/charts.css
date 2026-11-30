@@ -1,22 +1,22 @@
-/* VMS Data Visualization v0.6.5 */
-.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vms-space-4)}
+/* UMDS Data Visualization v0.6.5 */
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--umds-space-4)}
 .chart-grid .panel{margin:0;min-width:0}
-.chart-panel h3{margin-bottom:var(--vms-space-4)}.vms-chart{width:100%;min-height:215px}
-.vms-chart svg{width:100%;height:auto;display:block;overflow:visible}
-.chart-panel details{margin-top:10px;color:var(--muted);font-size:var(--vms-type-caption-size);font-weight:var(--vms-type-caption-weight);line-height:var(--vms-type-caption-line);}
-.chart-panel summary{cursor:pointer;padding:var(--vms-space-2) 0}
-.chart-panel details table{width:100%;border-collapse:collapse;margin-top:var(--vms-space-2);color:var(--text)}
+.chart-panel h3{margin-bottom:var(--umds-space-4)}.umds-chart{width:100%;min-height:215px}
+.umds-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-panel details{margin-top:10px;color:var(--muted);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);}
+.chart-panel summary{cursor:pointer;padding:var(--umds-space-2) 0}
+.chart-panel details table{width:100%;border-collapse:collapse;margin-top:var(--umds-space-2);color:var(--text)}
 .chart-panel details th,.chart-panel details td{text-align:left;border-bottom:1px solid var(--line);padding:6px}
-.chart-legend{display:flex;flex-wrap:wrap;gap:10px;color:var(--text);font-size:var(--vms-type-caption-size);font-weight:var(--vms-type-caption-weight);line-height:var(--vms-type-caption-line);}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px;color:var(--text);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);}
 .chart-legend span{display:inline-flex;align-items:center;gap:6px}
 .chart-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%}
-.dot.transit{background:var(--vms-status-in-transit)}.dot.port{background:var(--vms-status-in-port)}.dot.maintenance{background:var(--vms-status-maintenance)}
-.chart-kpi .kpi-value{letter-spacing:var(--vms-type-kpi-tracking);margin:var(--vms-space-3) 0;font-size:var(--vms-type-kpi-size);font-weight:var(--vms-type-kpi-weight);line-height:var(--vms-type-kpi-line);}
-.kpi-change{color:var(--vms-color-success);letter-spacing:0;font-size:var(--vms-type-button-size);font-weight:var(--vms-type-button-weight);line-height:var(--vms-type-button-line);}
-.vms-chart.sparkline{min-height:80px;max-width:320px}
+.dot.transit{background:var(--umds-status-in-transit)}.dot.port{background:var(--umds-status-in-port)}.dot.maintenance{background:var(--umds-status-maintenance)}
+.chart-kpi .kpi-value{letter-spacing:var(--umds-type-kpi-tracking);margin:var(--umds-space-3) 0;font-size:var(--umds-type-kpi-size);font-weight:var(--umds-type-kpi-weight);line-height:var(--umds-type-kpi-line);}
+.kpi-change{color:var(--umds-color-success);letter-spacing:0;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}
+.umds-chart.sparkline{min-height:80px;max-width:320px}
 @media(max-width:850px){.chart-grid{grid-template-columns:1fr}}
 
-.chart-panel svg text { font-family: var(--vms-font-body); font-size: var(--vms-type-chart-label-size); font-weight: var(--vms-type-chart-label-weight); }
-.chart-panel svg text.vms-chart-total { font-size: var(--vms-type-page-title-size); font-weight: var(--vms-weight-bold); }
+.chart-panel svg text { font-family: var(--umds-font-body); font-size: var(--umds-type-chart-label-size); font-weight: var(--umds-type-chart-label-weight); }
+.chart-panel svg text.umds-chart-total { font-size: var(--umds-type-page-title-size); font-weight: var(--umds-weight-bold); }
 
-@media(max-width:480px){.chart-grid{grid-template-columns:minmax(0,1fr)}.chart-panel,.vms-chart,.chart-panel details{min-width:0;max-width:100%}.chart-panel details{overflow-x:auto}}
+@media(max-width:480px){.chart-grid{grid-template-columns:minmax(0,1fr)}.chart-panel,.umds-chart,.chart-panel details{min-width:0;max-width:100%}.chart-panel details{overflow-x:auto}}
