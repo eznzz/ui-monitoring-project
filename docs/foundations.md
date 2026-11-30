@@ -34,3 +34,6 @@ Component-specific geometry (sidebar width, card shadow) remains local to the Da
 Shared semantic values are defined in `tokens/tokens.css` on `:root` for light mode and `body.dark` for dark mode. **Component aliases that reference semantic values must be declared on `body` (or directly on the consuming component), not only on `:root`.** CSS custom properties on `:root` are resolved there; aliases resolved against light tokens can otherwise be inherited unchanged even when `body.dark` overrides the underlying tokens. Dashboard and catalog now resolve their aliases on `body`, and primary-colored marks use `--vms-color-on-primary` for readable dark-mode text.
 
 Smoke-test both pages: switch Light → Dark → Light, reload, follow Dashboard ↔ Catalog links, and confirm that theme selection persists; check primary button contrast, sidebar active item, input backgrounds, status indicators and table rows. Full browser and assistive-technology testing remains pending.
+
+## VMS v1.0 RC adoption
+The installed token file is pinned to upstream 921015d80d9503a377c28255c180cc777cddded6. See [canonical foundations](upstream-vms/foundations.md), [typography](upstream-vms/typography.md) and [migration plan](VMS_ADOPTION.md). Existing layout and module-specific overrides are transitional; no claim of full typography migration.

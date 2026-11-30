@@ -1,6 +1,6 @@
-# Foundations — VMS Design System v0.6.8 candidate
+# Foundations — Universal Monitoring Design System Kit v0.6.8 candidate
 
-The canonical design tokens live in [`tokens/tokens.css`](https://github.com/eznzz/UI-components-vms/blob/921015d80d9503a377c28255c180cc777cddded6/tokens/tokens.css). Both the Dashboard and the component catalog load it **before** their own layout and component stylesheets.
+The canonical design tokens live in [`tokens/tokens.css`](../../tokens/tokens.css). Both the Dashboard and the component catalog load it **before** their own layout and component stylesheets.
 
 ## Shared tokens
 
@@ -28,7 +28,7 @@ Outlined; height `--vms-input-height: 40px`, radius `--vms-input-radius: 6px`, f
 <link rel="stylesheet" href="style.css">
 ```
 
-The catalog uses `../tokens/tokens.css` instead. Set `body.dark` to switch the theme in both experiences; existing JavaScript manages and persists it. Change a shared token in the canonical file rather than in either component stylesheet.
+The catalog uses `../../tokens/tokens.css` instead. Set `body.dark` to switch the theme in both experiences; existing JavaScript manages and persists it. Change a shared token in the canonical file rather than in either component stylesheet.
 
 ## Scope
 Component-specific geometry (sidebar width, card shadow) remains local to the Dashboard. This is an early implementation and not a full accessibility compliance audit.
@@ -41,4 +41,4 @@ Smoke-test both pages: switch Light → Dark → Light, reload, follow Dashboard
 
 ## Extended semantic and geometry tokens
 
-Use `--vms-color-{info,warning,success,error}` with matching `-bg` tokens; destructive actions use `--vms-color-destructive` and `--vms-color-on-destructive`. Existing primary and vessel status colors are unchanged. Selected/disabled/overlay tokens are separate from status. Panel/popover/dialog shadows are theme-aware. Icon sizes 16/20/24px and touch target 44px at reference root. Table density compact/default/comfortable uses minimum intended row sizes 32/40/48px; content may grow. Use `data-density` on `.data-table`; no mobile card conversion. Existing shell breakpoint 900px and catalog 760px are retained; narrow catalog safeguards at 480px. CSS media queries cannot reference custom properties directly. Native dialogs use the browser top layer, not a z-index competition. Token tiers: sticky 10, tooltip 50, dropdown 100, toast 200, overlay 999, sidebar 1000. Layer ordering within stacking contexts must still be tested. Remaining local dimensions and icon glyph sizes are documented migration debt; browser validation pending.
+Use `--vms-color-{info,warning,success,error}` with matching `-bg` tokens; destructive actions use `--vms-color-destructive` and `--vms-color-on-destructive`. Existing primary and legacy status colors are unchanged. Selected/disabled/overlay tokens are separate from status. Panel/popover/dialog shadows are theme-aware. Icon sizes 16/20/24px and touch target 44px at reference root. Table density compact/default/comfortable uses minimum intended row sizes 32/40/48px; content may grow. Use `data-density` on `.data-table`; no mobile card conversion. Existing shell breakpoint 900px and catalog 760px are retained; narrow catalog safeguards at 480px. CSS media queries cannot reference custom properties directly. Native dialogs use the browser top layer, not a z-index competition. Token tiers: sticky 10, tooltip 50, dropdown 100, toast 200, overlay 999, sidebar 1000. Layer ordering within stacking contexts must still be tested. Remaining local dimensions and icon glyph sizes are documented migration debt; browser validation pending.

@@ -1,12 +1,12 @@
-# Monitoring Project — UI Constitution / VMS v1.0 RC
+# Monitoring Project — UI Constitution / Universal Monitoring Design System Kit v1.0 RC
 
 ## Источник стандартов и приоритет
 
-Канонический источник общих UI-стандартов — [UI-components-vms](https://github.com/eznzz/UI-components-vms/blob/921015d80d9503a377c28255c180cc777cddded6/README.md), утверждённая ревизия `921015d80d9503a377c28255c180cc777cddded6` (PR #3). Monitoring Project является потребителем дизайн-системы и источником собственных продуктовых и архитектурных решений.
+Канонический источник общих UI-стандартов — [Universal Monitoring Design System Kit](https://github.com/eznzz/UMDS-kit/blob/77a17f3e91f90386e5e3f4cd3409de5f107afb75/README.md), утверждённая ревизия `77a17f3e91f90386e5e3f4cd3409de5f107afb75` (PR #4). Monitoring Project является потребителем дизайн-системы и источником собственных продуктовых и архитектурных решений.
 
-Нормативные документы зафиксированной ревизии: [VMS Constitution](upstream-vms/DESIGN_SYSTEM_CONSTITUTION.md), [Foundations](upstream-vms/foundations.md), [Typography](upstream-vms/typography.md), [Components](upstream-vms/components.md), [Roadmap](upstream-vms/ROADMAP.md), [Integration](upstream-vms/integration.md), [QA](upstream-vms/qa.md). Локальные копии документации не являются отдельным стандартом. Обновлять их только при согласованном изменении upstream SHA.
+Нормативные документы зафиксированной ревизии: [Universal Monitoring Design System Kit Constitution](upstream-vms/DESIGN_SYSTEM_CONSTITUTION.md), [Foundations](upstream-vms/foundations.md), [Typography](upstream-vms/typography.md), [Components](upstream-vms/components.md), [Roadmap](upstream-vms/ROADMAP.md), [Integration](upstream-vms/integration.md), [QA](upstream-vms/qa.md). Локальные копии документации не являются отдельным стандартом. Обновлять их только при согласованном изменении upstream SHA.
 
-[Локальные правила Monitoring Project](MONITORING_UI_RULES.md) сохраняют прежнюю конституцию, в том числе правила Platform/Tenant, лицензирования, UI-only и базовой оболочки. [Архитектура](PROJECT_ARCHITECTURE.md) и [решения](../architecture/DECISIONS.md) определяют продуктовую логику; общий UI регулируется VMS. При конфликте UI-правил применяется утверждённый VMS, при конфликте продуктовых требований требуется отдельное согласование.
+[Локальные правила Monitoring Project](MONITORING_UI_RULES.md) сохраняют прежнюю конституцию, в том числе правила Platform/Tenant, лицензирования, UI-only и базовой оболочки. [Архитектура](PROJECT_ARCHITECTURE.md) и [решения](../architecture/DECISIONS.md) определяют продуктовую логику; общий UI регулируется Universal Monitoring Design System Kit. При конфликте UI-правил применяется утверждённый Universal Monitoring Design System Kit, при конфликте продуктовых требований требуется отдельное согласование.
 
 ## Обязательные правила разработки
 
@@ -20,4 +20,4 @@
 
 ## Статус интеграции
 
-Этот этап переносит нормативные документы и правила для разработки, **не обновляет CSS, JS, HTML, токены или каталог**. Существующие локальные реализации являются переходным состоянием; наличие 17 компонентов в upstream не означает их наличие в Monitoring Project. Upstream прошёл 39 браузерных smoke-тестов на коммите a27c8a2 перед слиянием; это не результаты тестов Monitoring Project и не сертификация WCAG. [План технической адаптации](VMS_ADOPTION.md) и [локальный Mobile QA](mobile-qa.md) фиксируют дальнейшие проверки.
+Universal Monitoring Design System Kit v1.0 RC поставляется локальными файлами в `tokens/`, `components/`, корневых `style.css` и `script.js`. Файл [DESIGN_SYSTEM_VERSION.json](../DESIGN_SYSTEM_VERSION.json) фиксирует утверждённый SHA и контрольные суммы. Обновлять upstream первым, затем переносить согласованный snapshot отдельным PR с consumer QA. Не использовать Git Submodules, внешнюю загрузку VMS CSS/JS или runtime-зависимость от GitHub. Локальные адаптеры сохраняют бренд и специфичные сценарии. Upstream 39/39 smoke-тестов не заменяют consumer QA. Сторонние шрифты и иконки пока подключаются по CDN; полная offline-работа не подтверждена. См. [план](VMS_ADOPTION.md).

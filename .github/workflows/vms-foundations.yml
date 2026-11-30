@@ -1,0 +1,22 @@
+name: VMS foundations compatibility
+on: [push, pull_request]
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/check_vms_foundations.py
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -o pipefail
+          git ls-files -z '*.js' '*.cjs' | xargs -0 -r -n 1 node --check
+      - run: python3 tests/check_vms_snapshot.py
+      - run: node tests/basic.test.cjs && node tests/advanced.test.cjs && node tests/files.test.cjs
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test

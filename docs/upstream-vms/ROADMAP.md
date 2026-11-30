@@ -1,4 +1,4 @@
-# VMS roadmap
+# Universal Monitoring Design System Kit — roadmap
 
 The approved expansion includes exactly 17 new components. No domain-specific data formats; Data Table remains the data presentation family. Versions below are planning labels, not released tags.
 

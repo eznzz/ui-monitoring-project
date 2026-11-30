@@ -1,13 +1,13 @@
-# VMS adoption — Monitoring Project
+# Universal Monitoring Design System Kit adoption — Monitoring Project
 
-Upstream: [UI-components-vms, PR #3](https://github.com/eznzz/UI-components-vms/pull/3), [pinned revision](https://github.com/eznzz/UI-components-vms/blob/921015d80d9503a377c28255c180cc777cddded6/README.md), v1.0 RC.
+Upstream: [Universal Monitoring Design System Kit, PR #4](https://github.com/eznzz/UMDS-kit/pull/4), [pinned revision](https://github.com/eznzz/UMDS-kit/blob/77a17f3e91f90386e5e3f4cd3409de5f107afb75/README.md), v1.0 RC.
 Consumer baseline: `8788003167b1289c94e74d1732e59da97cc5690b`.
-Scope of this PR: governance/documentation only. No runtime assets or business behavior change.
+Increment A merged in PR #19. Increment B adopts the pinned token file and selected shared mp typography/spacing roles. No module behavior change.
 
 | Increment | Scope | Status |
 | --- | --- | --- |
-| A | Constitution, contributor rules, upstream references | This PR |
-| B | Inventory local token values, mp aliases, typography and CSS load order; migrate tokens with compatibility checks | Proposed |
+| A | Constitution, contributor rules, upstream references | Merged (#19) |
+| B | Inventory local token values, mp aliases, typography and CSS load order; migrate tokens with compatibility checks | Candidate; CI pending |
 | C | Adopt standalone basic/advanced/structural/files/interaction/system/patterns modules and catalog examples; preserve local date and mobile fixes | Proposed |
 | D | Migrate Data Table variants and shared shell incrementally; review existing mobile card behavior and confirmation pattern | Proposed |
 | E | Consumer smoke/regression tests in both themes, module navigation, mock flows, 11 widths and physical mobile devices | Proposed |
@@ -16,3 +16,12 @@ Do not replace the existing catalog or Dashboard wholesale. Keep project-specifi
 
 ## Documentation status
 The original UI Constitution is preserved in MONITORING_UI_RULES.md. The local foundations/components documents describe currently installed assets, while upstream-vms describes the approved target standard. The upstream documentation snapshot changes relative token links to pinned upstream links because runtime tokens are not copied in this PR.
+
+## Increment B — foundations
+Pinned tokens are copied byte-for-byte from upstream. All previous token names and color values remain available; legacy input dimensions resolve to their existing reference sizes at a 16px root. Shared mp button, field, label, caption and selected spacing roles migrate first. Existing module-specific typography, shell adapters, date frames, login styling and mobile card rules are deliberately retained pending visual and functional testing. No new mp token definitions. Static inventory: 24 previous unique token names, 130 canonical names, no missing references in current CSS, no changed existing color/status values. Browser verification pending.
+
+## Local distribution contract (PR #20)
+The canonical source is maintained independently. Monitoring vendors the reviewed snapshot into its existing local paths; no submodules or runtime upstream fetches. DESIGN_SYSTEM_VERSION.json records exact files and adapted files; tests/check_vms_snapshot.py verifies Git blob hashes without network. Catalog now includes 17 new components and shared patterns; native date frame and Monitoring branding retained, catalog table uses local horizontal scrolling. Root CSS/JS synchronized. Product module behavior and existing confirmation adapter retained. Product-wide migration to every new primitive is not claimed. Browser CI now includes upstream smoke tests and consumer page-load tests; results pending. Third-party Inter and Font Awesome CDN imports remain, so full offline asset availability is not claimed.
+
+## Approved rebranding synchronization
+Upstream PR #4 merged at 77a17f3e91f90386e5e3f4cd3409de5f107afb75. All four upstream CI jobs passed. This update preserves legacy technical VMS identifiers, maritime business modules and Monitoring Project branding; only the generic catalog examples and design system documentation change. Consumer CI must run again. Existing upstream-vms path remains a compatibility documentation path.

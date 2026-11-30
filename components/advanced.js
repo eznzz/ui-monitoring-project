@@ -1,0 +1,29 @@
+/* Reusable advanced controls. Host supplies localized labels and callbacks. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.VMSAdvanced=api;})(globalThis,function(){
+"use strict";
+function filterOptions(options,query){const q=String(query).trim().toLocaleLowerCase();return options.filter(o=>!o.disabled&&String(o.label).toLocaleLowerCase().includes(q));}
+function picker(container,{options=[],mode="combo",value=null,labels={},onChange=()=>{}}={}){
+ const doc=container.ownerDocument,input=container.querySelector("input"),list=container.querySelector("[role=listbox]"),values=container.querySelector(".vms-picker-values"),multi=mode==="multi",selected=new Set(multi?(Array.isArray(value)?value:[]):value==null?[]:[value]);let active=-1,visible=[],open=false;
+ const L=Object.assign({empty:"No results",remove:s=>"Remove "+s},labels);
+ const emit=()=>onChange(multi?[...selected]:[...selected][0]??null);
+ function chips(){if(!values)return;values.replaceChildren();options.filter(o=>selected.has(o.value)).forEach(o=>{const b=doc.createElement("button");b.type="button";b.className="vms-chip";b.textContent=o.label+" ×";b.setAttribute("aria-label",L.remove(o.label));b.onclick=()=>{selected.delete(o.value);chips();render();input.focus();emit();};values.append(b);});}
+ function render(){visible=filterOptions(options,input.value);list.replaceChildren();active=visible.length?Math.min(Math.max(active,0),visible.length-1):-1;visible.forEach((o,i)=>{const el=doc.createElement("li");el.id=list.id+"-option-"+i;el.setAttribute("role","option");el.setAttribute("aria-selected",String(selected.has(o.value)));el.textContent=o.label;if(i===active)el.dataset.active="";el.addEventListener("pointerdown",e=>e.preventDefault());el.onclick=()=>choose(i);list.append(el);});if(!visible.length){const el=doc.createElement("li");el.className="vms-picker-empty";el.setAttribute("role","presentation");el.textContent=L.empty;list.append(el);}if(open&&active>=0)input.setAttribute("aria-activedescendant",list.id+"-option-"+active);else input.removeAttribute("aria-activedescendant");}
+ function show(){open=true;list.hidden=false;input.setAttribute("aria-expanded","true");render();}
+ function close(){open=false;list.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");}
+ function choose(i){const o=visible[i];if(!o)return;if(multi){selected.has(o.value)?selected.delete(o.value):selected.add(o.value);input.value="";chips();render();}else{selected.clear();selected.add(o.value);input.value=o.label;close();}input.focus();emit();}
+ function settle(){if(mode==="combo"){const o=options.find(o=>selected.has(o.value));input.value=o?o.label:"";}close();}
+ input.setAttribute("role","combobox");input.setAttribute("aria-controls",list.id);input.setAttribute("aria-autocomplete","list");if(multi)list.setAttribute("aria-multiselectable","true");
+ if(!multi){const o=options.find(o=>selected.has(o.value));if(o)input.value=o.label;}
+ const handlers={input:()=>{active=0;if(!multi){selected.clear();emit();}show();},click:show,keydown:e=>{if(e.key==="Escape"){close();e.preventDefault();}else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!open){show();active=e.key==="ArrowUp"?visible.length-1:0;}else if(visible.length)active=(active+(e.key==="ArrowDown"?1:-1)+visible.length)%visible.length;render();list.querySelector("[data-active]")?.scrollIntoView({block:"nearest"});}else if(e.key==="Enter"&&open&&active>=0){e.preventDefault();choose(active);}else if(e.key==="Tab")settle();}};
+ Object.entries(handlers).forEach(([k,v])=>input.addEventListener(k,v));const outside=e=>{if(!container.contains(e.target))settle();};doc.addEventListener("pointerdown",outside);const blur=e=>{if(!container.contains(e.relatedTarget))settle();};container.addEventListener("focusout",blur);chips();close();
+ return {get value(){return multi?[...selected]:[...selected][0]??null;},destroy(){close();Object.entries(handlers).forEach(([k,v])=>input.removeEventListener(k,v));doc.removeEventListener("pointerdown",outside);container.removeEventListener("focusout",blur);}};
+}
+function menu(trigger,list,{onAction=()=>{}}={}){
+ const doc=trigger.ownerDocument,items=()=>[...list.querySelectorAll("button:not(:disabled)")];let opened=false;
+ function close(restore=false){opened=false;list.hidden=true;trigger.setAttribute("aria-expanded","false");if(restore)trigger.focus();}
+ function show(last=false){opened=true;list.hidden=false;trigger.setAttribute("aria-expanded","true");const a=items();(last?a.at(-1):a[0])?.focus();}
+ const click=()=>opened?close(true):show(),key=e=>{if(["ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();show(e.key==="ArrowUp");}},listKey=e=>{const a=items(),i=a.indexOf(doc.activeElement);if(e.key==="Escape"){e.preventDefault();close(true);}else if(e.key==="Tab"){setTimeout(()=>close(),0);}else if(["ArrowDown","ArrowUp","Home","End"].includes(e.key)&&a.length){e.preventDefault();a[e.key==="Home"?0:e.key==="End"?a.length-1:(i+(e.key==="ArrowDown"?1:-1)+a.length)%a.length].focus();}},action=e=>{const b=e.target.closest("button[data-action]");if(b&&!b.disabled){close(true);onAction(b.dataset.action);}},outside=e=>{if(!list.contains(e.target)&&!trigger.contains(e.target))close();};
+ trigger.addEventListener("click",click);trigger.addEventListener("keydown",key);list.addEventListener("keydown",listKey);list.addEventListener("click",action);doc.addEventListener("pointerdown",outside);close();return {show,close,destroy(){close();trigger.removeEventListener("click",click);trigger.removeEventListener("keydown",key);list.removeEventListener("keydown",listKey);list.removeEventListener("click",action);doc.removeEventListener("pointerdown",outside);}};
+}
+return {filterOptions,picker,menu};
+});

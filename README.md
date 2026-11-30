@@ -1,6 +1,6 @@
 # Monitoring Project Design System
 
-**UI standard:** [VMS v1.0 RC — approved upstream](docs/DESIGN_SYSTEM_CONSTITUTION.md). Monitoring Project consumes the canonical UI-components-vms standard. This adoption is documentation-only; the existing local catalog and runtime assets remain unchanged. See [adoption plan](docs/VMS_ADOPTION.md).
+**UI standard:** [Universal Monitoring Design System Kit v1.0 RC — approved upstream](docs/DESIGN_SYSTEM_CONSTITUTION.md). Monitoring Project consumes the canonical Universal Monitoring Design System Kit standard. The approved constitution is installed. Foundations integration adds canonical tokens and selected shared typography/spacing roles; the local catalog and module logic remain unchanged. See [adoption plan](docs/VMS_ADOPTION.md).
 
 A lightweight, framework-free dashboard template and a growing design system for enterprise interfaces.
 
@@ -94,3 +94,6 @@ MIT — see [LICENSE](LICENSE).
 [Открыть интерфейс входа](modules/) · [Platform Admin (platform_db)](modules/platform/index.html) · [Company Admin (tenant_db_000001)](modules/tenant/index.html).
 
 Все новые экраны расположены отдельно в каталоге [`modules/`](modules/README.md); оригинальный каталог дизайн-системы и существующий Dashboard не изменены. В Platform Admin при создании компании выбирается **тип объектов** из централизованного mock-справочника (пока только Vessels). В Company Admin создаются пользователи с ролями **office / vessel**, а карточка судна заполняется в [отдельном редакторе Ship Particulars](modules/tenant/vessel.html), основанном на загруженном двухстраничном документе. **Все девять полноценных модулей оплачиваются отдельно и включаются исключительно через интерфейс платформы**. Это статический UI-прототип на mock-данных, не настоящая авторизация или обработка платежей.
+
+## Embedded VMS distribution
+The approved Universal Monitoring Design System Kit v1.0 RC library is vendored locally (tokens, components, dashboard shell CSS/JS). [Version manifest](DESIGN_SYSTEM_VERSION.json) records the upstream commit and exact files. No runtime dependency on the upstream repository; third-party fonts/icons still use CDN. Consumer module behavior is retained. See [adoption plan](docs/VMS_ADOPTION.md).
