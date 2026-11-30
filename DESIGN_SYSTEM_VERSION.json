@@ -1,52 +1,52 @@
 {
-  "version": "1.0.0-rc",
+  "version": "1.1-rc-core-pilot",
   "source_repository": "eznzz/UMDS-kit",
-  "source_commit": "77a17f3e91f90386e5e3f4cd3409de5f107afb75",
+  "source_commit": "3fa101acfcae1b292bea5e927e359d6a90fe6b51",
   "distribution": "vendored-local",
   "files": [
     {
       "path": "components/advanced-demo.js",
-      "git_blob_sha": "cc651af38d07e73098e2b49de79ac7625fe8bda7"
+      "git_blob_sha": "fe4c6af32e6aa5bb71e0c7f573baa0ac64799861"
     },
     {
       "path": "components/advanced.css",
-      "git_blob_sha": "9d6c9791885a2ee0324a4c0d45a2cbfef47506c8"
+      "git_blob_sha": "9d845911599a4d1bee86e50d1771ac4e8d378948"
     },
     {
       "path": "components/advanced.js",
-      "git_blob_sha": "68a20fcaca677356c015dd67376b27e59e243119"
+      "git_blob_sha": "ed6b0d89715c8b8e46d08d3be64940ab55cf792e"
     },
     {
       "path": "components/basic-demo.js",
-      "git_blob_sha": "25383194a456494915e88cf337c6857b3697032e"
+      "git_blob_sha": "a10b326d22929ee7a773bbe650e457e7c46331c6"
     },
     {
       "path": "components/basic.css",
-      "git_blob_sha": "b65643fbc3f67cfa5113407b574262946fb54d6a"
+      "git_blob_sha": "3127f16113efc9f8a676321777d1ea1d38a9e712"
     },
     {
       "path": "components/basic.js",
-      "git_blob_sha": "ca364d08603220f6c7856cba952ed4b64f7b7690"
+      "git_blob_sha": "8208889d5d2ec3e2af0afcd42f3c775c0b6c3d9c"
     },
     {
       "path": "components/catalog.css",
-      "git_blob_sha": "2b86692c9a596ad03896b80a15271a7de4d1b1d8"
+      "git_blob_sha": "70449d9113828b7c54a4305c10c44739cd505937"
     },
     {
       "path": "components/catalog.js",
-      "git_blob_sha": "e438f619e0ee5889dd48c2fda297428ffc5f2090"
+      "git_blob_sha": "0251eefa89f4a9bc6fcf0d7d96baee5d45a637c4"
     },
     {
       "path": "components/charts.css",
-      "git_blob_sha": "89f380f3205c3485e9d0afbf75e36608c941810a"
+      "git_blob_sha": "e9bc309fddaf6922f69e9d751d8f131f551b9fec"
     },
     {
       "path": "components/charts.js",
-      "git_blob_sha": "a6c7be8a8db4d03cbd3fcbcae8b24614c0cae110"
+      "git_blob_sha": "8a6fddb9e369519a62940fef8376c05fe5f34967"
     },
     {
       "path": "components/essentials.css",
-      "git_blob_sha": "0fccc033429b1349ef19439e7c48b389541998de"
+      "git_blob_sha": "f57e5c3f6ad0637e5e0f9037bed03a103ce18606"
     },
     {
       "path": "components/essentials.js",
@@ -54,51 +54,51 @@
     },
     {
       "path": "components/files-demo.js",
-      "git_blob_sha": "1f1fdf086b64748903ac78c0d18a37bb3613c41d"
+      "git_blob_sha": "04d6832e28276801d23f17ad6bf82bbd996ed558"
     },
     {
       "path": "components/files.css",
-      "git_blob_sha": "d2a256d1b3a7160b1723193004ed12bed4c29577"
+      "git_blob_sha": "a032a14d35ea5b4e748e2e83f8453f9169aac3d6"
     },
     {
       "path": "components/files.js",
-      "git_blob_sha": "861a279240e4f660b3692db322754cc08361fbfc"
+      "git_blob_sha": "8aadfdda0003868d0137058fdfc38b9129e48f36"
     },
     {
       "path": "components/interaction-demo.js",
-      "git_blob_sha": "e5fa0037b813a034960723716ac640e0166e6ea1"
+      "git_blob_sha": "8bfc92fcb8938b3ee1b346c3152e293a50de0a87"
     },
     {
       "path": "components/interaction.css",
-      "git_blob_sha": "ab2e226fa588438b1189e3b52519aed8432c26ac"
+      "git_blob_sha": "dac83a3cf6ae7c8cb33b223500fd628b3fc038cb"
     },
     {
       "path": "components/interaction.js",
-      "git_blob_sha": "f274c3efddb42d30977cb7f6a43e91e1f9021f2f"
+      "git_blob_sha": "6d334a0152d315aee816a4655aea421ea0112726"
     },
     {
       "path": "components/patterns-demo.js",
-      "git_blob_sha": "f48ae951388ef8bc8f608633471e887f3b58050a"
+      "git_blob_sha": "f18236c72e2d58262ab6ceff546c597bbc4f979d"
     },
     {
       "path": "components/patterns.css",
-      "git_blob_sha": "7f47d660b9e3c90126ad5bb1daf0b3b6da158843"
+      "git_blob_sha": "a0d82cab154ee25f300ffad51567094e8131c0e4"
     },
     {
       "path": "components/patterns.js",
-      "git_blob_sha": "eb51fd68142251aa172af47c8050c9fa85df4414"
+      "git_blob_sha": "ab7585fd127a95dd57cff1fd1dd0162ef6ee3ea8"
     },
     {
       "path": "components/structural-demo.js",
-      "git_blob_sha": "d5ae4fbd878597af115d8a9fb22fc68a4a4f7312"
+      "git_blob_sha": "9dbeefe4cbae729810288f0871fd4abe895e835c"
     },
     {
       "path": "components/structural.css",
-      "git_blob_sha": "2c3be1b999b318cdb09d71d4090f3a2930d5df93"
+      "git_blob_sha": "1685478e115c5aa77cb2de1755bdce61e9b5764e"
     },
     {
       "path": "components/structural.js",
-      "git_blob_sha": "64d26d7effdf3f9cfc2fd489e8917f173dbfaff7"
+      "git_blob_sha": "601291d34a1555762fc9d0992d783d7b80a6de7b"
     },
     {
       "path": "components/system-demo.js",
@@ -106,19 +106,19 @@
     },
     {
       "path": "components/system.css",
-      "git_blob_sha": "4fac68bc8abffafbd3906a3d34e447c417c56ff7"
+      "git_blob_sha": "7d39314d42f438787fd7e916de694ffd6f868123"
     },
     {
       "path": "playwright.config.cjs",
-      "git_blob_sha": "8fe0116363d8e3e3094948879ede6ca0d10e9584"
+      "git_blob_sha": "5f8bfe54bf160cf592000236dc2e4e0062d63f91"
     },
     {
       "path": "script.js",
-      "git_blob_sha": "489eb3458b79e93d25d0b21b7ff122820b9fb683"
+      "git_blob_sha": "3d9f4b5b22ef0cf3ceaf5c5fe69fd189128d9c9d"
     },
     {
       "path": "style.css",
-      "git_blob_sha": "1ea2b513b2bf67d244963e4aafcb3996fd2b0f38"
+      "git_blob_sha": "a81c9eedd9306e375275336f03e55a39c325aa57"
     },
     {
       "path": "tests/advanced.test.cjs",
@@ -134,7 +134,11 @@
     },
     {
       "path": "tokens/tokens.css",
-      "git_blob_sha": "6b091ceb68252e75fc365fcf37e5cef7c48ebd79"
+      "git_blob_sha": "b1ee3faef8bfdfb1f765ce52a75db60ab92880d1"
+    },
+    {
+      "path": "tokens/legacy-vms.css",
+      "git_blob_sha": "6775bc07b4e26b78f775c3707d8b5a8f8641c157"
     }
   ],
   "adapted_files": [
@@ -149,6 +153,26 @@
     {
       "path": "tests/browser.spec.cjs",
       "reason": "Additional consumer smoke tests"
+    },
+    {
+      "path": "modules/index.html",
+      "reason": "Local compatibility stylesheet import only; business logic unchanged"
+    },
+    {
+      "path": "modules/platform/index.html",
+      "reason": "Local compatibility stylesheet import only; business logic unchanged"
+    },
+    {
+      "path": "modules/tenant/index.html",
+      "reason": "Local compatibility stylesheet import only; business logic unchanged"
+    },
+    {
+      "path": "modules/tenant/vessel.html",
+      "reason": "Local compatibility stylesheet import only; business logic unchanged"
+    },
+    {
+      "path": "modules/auth/login.html",
+      "reason": "Local compatibility stylesheet import only; business logic unchanged"
     }
   ],
   "consumer_adapters": [
@@ -159,6 +183,13 @@
     "modules/shared/confirm.js",
     "modules/auth/login.css"
   ],
-  "notes": "Existing third-party fonts and icons use CDNs; Universal Monitoring Design System Kit library code is local. No Git submodule or runtime GitHub dependency.",
-  "name": "Universal Monitoring Design System Kit"
+  "notes": "Core-only trial, upstream Core static/browser passed run 46414228597; Map excluded (Chromium SVG failures). Visual and consumer acceptance pending. No runtime upstream dependency.",
+  "name": "Universal Monitoring Design System Kit",
+  "excluded": [
+    "maps/**",
+    "components/map*.js",
+    "components/map.css",
+    "tokens/map-tokens.css",
+    "tests/maps*"
+  ]
 }

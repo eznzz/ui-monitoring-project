@@ -1,5 +1,5 @@
 /* v0.7.0 — reusable, no catalog IDs or application data. */
-(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.VMSBasic=api;})(typeof globalThis!=="undefined"?globalThis:this,function(){
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSBasic=api;root.VMSBasic=api;}})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
 function pageItems(page,count){if(count<=7)return Array.from({length:count},(_,i)=>i+1);if(page<=4)return [1,2,3,4,5,"…",count];if(page>=count-3)return [1,"…",count-4,count-3,count-2,count-1,count];return [1,"…",page-1,page,page+1,"…",count];}
 function pagination(container,{total=0,pageSize=20,page=1,labels,onChange=()=>{}}={}){
@@ -11,7 +11,7 @@ function pagination(container,{total=0,pageSize=20,page=1,labels,onChange=()=>{}
   button("‹",current-1,current<=1,L.previous);
   if(count)pageItems(current,count).forEach(n=>{if(typeof n==="number")button(String(n),n,false,L.page(n));else{const s=doc.createElement("span");s.textContent=n;s.setAttribute("aria-hidden","true");container.append(s);}});
   button("›",current+1,current>=count,L.next);
-  const status=doc.createElement("span");status.className="vms-pagination-status";status.textContent=L.range(total?(current-1)*pageSize+1:0,Math.min(current*pageSize,total),total);container.append(status);
+  const status=doc.createElement("span");status.className="umds-pagination-status";status.textContent=L.range(total?(current-1)*pageSize+1:0,Math.min(current*pageSize,total),total);container.append(status);
   if(focus&&active)active.focus();
  }
  update(page);return {update,get page(){return current;}};
