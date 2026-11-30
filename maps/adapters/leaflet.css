@@ -1,0 +1,7 @@
+/* Load after Leaflet's own stylesheet; scoped to opted-in host map. */
+.umds-leaflet .leaflet-bar,.umds-leaflet .leaflet-control-layers,.umds-leaflet .leaflet-popup-content-wrapper,.umds-leaflet .leaflet-popup-tip,.umds-leaflet .leaflet-tooltip{background:var(--umds-color-surface);color:var(--umds-color-text);border-radius:var(--umds-radius-control);box-shadow:var(--umds-shadow-popover)}
+.umds-leaflet .leaflet-bar a{width:var(--umds-touch-target);height:var(--umds-touch-target);line-height:var(--umds-touch-target);background:var(--umds-color-surface);color:var(--umds-color-text);border-color:var(--umds-color-border)}
+.umds-leaflet .leaflet-control-attribution{background:var(--umds-color-surface);color:var(--umds-color-text);font-size:var(--umds-type-caption-size)}
+.umds-leaflet .leaflet-control-attribution a{color:var(--umds-color-primary)}
+.umds-leaflet .leaflet-popup-content{font:var(--umds-type-body-size)/var(--umds-type-body-line) var(--umds-font-body);max-width:calc(100vw - 4rem);overflow-wrap:anywhere}
+.umds-leaflet :is(a,button):focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}

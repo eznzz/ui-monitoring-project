@@ -1,0 +1,34 @@
+/* Universal Monitoring Design System Kit — spatial presentation tokens. */
+:root {
+ --umds-map-radius:var(--umds-radius-panel);
+ --umds-map-marker-size:1rem;
+ --umds-map-marker-border:3px;
+ --umds-map-marker-selected-size:1.75rem;
+ --umds-map-directional-size:1.5rem;
+ --umds-map-cluster-sm:2rem;
+ --umds-map-cluster-md:2.5rem;
+ --umds-map-cluster-lg:3rem;
+ --umds-map-label-radius:var(--umds-radius-sm);
+ --umds-map-control-size:var(--umds-control-md);
+ --umds-map-control-touch-size:var(--umds-touch-target);
+ --umds-map-popup-width:20rem;
+ --umds-map-route-width:3px;
+ --umds-map-route-casing-width:6px;
+ --umds-map-waypoint-radius:4px;
+ --umds-map-zone-opacity:.12;
+}
+.umds-map {
+ --umds-map-default:var(--umds-color-primary);
+ --umds-map-success:var(--umds-color-success);
+ --umds-map-warning:var(--umds-color-warning);
+ --umds-map-critical:var(--umds-color-error);
+ --umds-map-neutral:var(--umds-color-muted);
+ --umds-map-route:var(--umds-color-primary);
+ --umds-map-casing:var(--umds-color-surface);
+ --umds-map-basemap:#dce5ec;
+ --umds-map-land:#f7f9fc;
+ --umds-map-road:#fff;
+ --umds-map-outline:#b9c8d4;
+}
+.umds-map[data-basemap=dark]{--umds-map-basemap:#111827;--umds-map-land:#263344;--umds-map-road:#4b5563;--umds-map-outline:#64748b}
+.umds-map[data-basemap=gray]{--umds-map-basemap:#d1d5db;--umds-map-land:#f3f4f6;--umds-map-road:#fff;--umds-map-outline:#9ca3af}
