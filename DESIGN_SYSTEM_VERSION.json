@@ -109,10 +109,6 @@
       "git_blob_sha": "7d39314d42f438787fd7e916de694ffd6f868123"
     },
     {
-      "path": "playwright.config.cjs",
-      "git_blob_sha": "5f8bfe54bf160cf592000236dc2e4e0062d63f91"
-    },
-    {
       "path": "script.js",
       "git_blob_sha": "3d9f4b5b22ef0cf3ceaf5c5fe69fd189128d9c9d"
     },
@@ -173,6 +169,10 @@
     {
       "path": "modules/auth/login.html",
       "reason": "Local compatibility stylesheet import only; business logic unchanged"
+    },
+    {
+      "path": "playwright.config.cjs",
+      "reason": "Consumer-specific test discovery; no map tests. Original upstream blob 5f8bfe54bf160cf592000236dc2e4e0062d63f91"
     }
   ],
   "consumer_adapters": [

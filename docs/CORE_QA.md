@@ -18,3 +18,6 @@ Date: 2026-11-30. UMDS Core v1.1 RC, installed as `1.1-rc-core-pilot` in DESIGN_
 
 ## Scope
 Only Core is adopted. UMDS-kit is the canonical source; Map development belongs exclusively there. No WordPress changes. Preserve local adapters, permissions, business mock logic, native date frames and Monitoring branding.
+
+## Expanded consumer QA candidate (PR #23)
+Adds 88 product route/width/theme cases per browser, covering actual theme classes and alias colors, page overflow and Platform/Tenant subroutes. Adds four mock UI flows per browser (login, company creation and cancel deletion, user validation and mock creation, vessel creation/hold/persistence, theme navigation), plus mobile shell keyboard test. Existing 78 tests retained. Expected total 357 across three engines; CI must confirm. HTML report with attached screenshots published even on failures. Consumer Playwright config is now recorded as adapted (33 exact upstream blobs remain); no map test discovery. Login theme bridge synchronizes canonical and legacy preferences; no business logic change. Pending: run results and actual screenshot review, real devices and AT. Do not mark complete before evidence.
