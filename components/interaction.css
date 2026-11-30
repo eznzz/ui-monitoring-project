@@ -1,14 +1,14 @@
 /* Notification center and context menu. */
-.vms-notifications,.vms-context{font-family:var(--vms-font-body);font-size:var(--vms-type-body-size);line-height:var(--vms-type-body-line);color:var(--vms-color-text);position:relative;min-width:0}
-.vms-notification-trigger,.vms-context-trigger,.vms-notification-actions button,.vms-notification-list button{font:inherit;color:var(--vms-color-text);background:var(--vms-color-surface);border:1px solid var(--vms-color-border);border-radius:var(--vms-radius-control);padding:var(--vms-space-2) var(--vms-space-3);min-height:var(--vms-control-md);cursor:pointer}
-.vms-notification-panel{position:absolute;inset-inline-end:0;top:100%;z-index:var(--vms-z-dropdown);width:min(24rem,calc(100vw - 2rem));max-height:min(30rem,70vh);overflow:auto;box-sizing:border-box;padding:var(--vms-space-3);background:var(--vms-color-surface);border:1px solid var(--vms-color-border);border-radius:var(--vms-radius-panel);box-shadow:var(--vms-shadow-popover)}
-.vms-notification-panel[hidden],.vms-context-list[hidden]{display:none}
-.vms-notification-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--vms-space-2)}
-.vms-notification-list{list-style:none;padding:0;margin:var(--vms-space-2) 0;display:grid;gap:var(--vms-space-2)}
-.vms-notification-list li{padding:var(--vms-space-3);border:1px solid var(--vms-color-border);border-radius:var(--vms-radius-control);overflow-wrap:anywhere}
-.vms-notification-list li[data-unread]{background:var(--vms-color-selected-bg)}
-.vms-notification-list p{margin:var(--vms-space-1) 0}
-.vms-notification-list small{color:var(--vms-color-muted)}
-.vms-context-list{position:fixed;inset:auto;z-index:var(--vms-z-dropdown);min-width:10rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto}
-.vms-notifications :focus-visible,.vms-context :focus-visible{outline:2px solid var(--vms-color-focus);outline-offset:2px}
-@media(pointer:coarse){.vms-notifications button,.vms-context button{min-height:var(--vms-touch-target)}}
+.umds-notifications,.umds-context{font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);line-height:var(--umds-type-body-line);color:var(--umds-color-text);position:relative;min-width:0}
+.umds-notification-trigger,.umds-context-trigger,.umds-notification-actions button,.umds-notification-list button{font:inherit;color:var(--umds-color-text);background:var(--umds-color-surface);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-control);padding:var(--umds-space-2) var(--umds-space-3);min-height:var(--umds-control-md);cursor:pointer}
+.umds-notification-panel{position:absolute;inset-inline-end:0;top:100%;z-index:var(--umds-z-dropdown);width:min(24rem,calc(100vw - 2rem));max-height:min(30rem,70vh);overflow:auto;box-sizing:border-box;padding:var(--umds-space-3);background:var(--umds-color-surface);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);box-shadow:var(--umds-shadow-popover)}
+.umds-notification-panel[hidden],.umds-context-list[hidden]{display:none}
+.umds-notification-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--umds-space-2)}
+.umds-notification-list{list-style:none;padding:0;margin:var(--umds-space-2) 0;display:grid;gap:var(--umds-space-2)}
+.umds-notification-list li{padding:var(--umds-space-3);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-control);overflow-wrap:anywhere}
+.umds-notification-list li[data-unread]{background:var(--umds-color-selected-bg)}
+.umds-notification-list p{margin:var(--umds-space-1) 0}
+.umds-notification-list small{color:var(--umds-color-muted)}
+.umds-context-list{position:fixed;inset:auto;z-index:var(--umds-z-dropdown);min-width:10rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto}
+.umds-notifications :focus-visible,.umds-context :focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
+@media(pointer:coarse){.umds-notifications button,.umds-context button{min-height:var(--umds-touch-target)}}

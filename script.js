@@ -1,9 +1,9 @@
-/** VMS Dashboard Template — v0.2.0 */
+/** UMDS Dashboard Template — v0.2.0 */
 (function () {
   'use strict';
-  const STORAGE_KEY = 'vms-theme';
-  function getStoredTheme() { try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; } }
-  function setStoredTheme(theme) { try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) {} }
+  const STORAGE_KEY = 'umds-theme';
+  function getStoredTheme() { try { return localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vms-theme'); } catch (_) { return null; } }
+  function setStoredTheme(theme) { try { localStorage.setItem(STORAGE_KEY, theme); localStorage.setItem('vms-theme', theme); } catch (_) {} }
   function applyTheme(dark) {
     document.body.classList.toggle('dark', dark);
     const icon = document.getElementById('themeIcon');
@@ -17,7 +17,7 @@
     const stored = getStoredTheme();
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     applyTheme(stored === 'dark' || (stored !== 'light' && prefersDark));
-    if (!stored) setStoredTheme(prefersDark ? 'dark' : 'light');
+    setStoredTheme(document.body.classList.contains('dark') ? 'dark' : 'light');
     const toggle = document.getElementById('themeToggle');
     if (toggle) toggle.addEventListener('click', () => {
       const dark = !document.body.classList.contains('dark');
@@ -77,5 +77,5 @@
   }
   function init() { initTheme(); initSidebar(); initUserMenu(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) applyTheme(e.newValue === 'dark'); });
+  window.addEventListener('storage', e => { if (e.key === STORAGE_KEY || e.key === 'vms-theme') applyTheme(e.newValue === 'dark'); });
 })();
