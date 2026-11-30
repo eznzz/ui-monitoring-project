@@ -1,6 +1,6 @@
 # Monitoring Project Design System
 
-**UI standard:** [VMS v1.0 RC — approved upstream](docs/DESIGN_SYSTEM_CONSTITUTION.md). Monitoring Project consumes the canonical UI-components-vms standard. This adoption is documentation-only; the existing local catalog and runtime assets remain unchanged. See [adoption plan](docs/VMS_ADOPTION.md).
+**UI standard:** [VMS v1.0 RC — approved upstream](docs/DESIGN_SYSTEM_CONSTITUTION.md). Monitoring Project consumes the canonical UI-components-vms standard. The approved constitution is installed. Foundations integration adds canonical tokens and selected shared typography/spacing roles; the local catalog and module logic remain unchanged. See [adoption plan](docs/VMS_ADOPTION.md).
 
 A lightweight, framework-free dashboard template and a growing design system for enterprise interfaces.
 

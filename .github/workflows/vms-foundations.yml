@@ -1,0 +1,13 @@
+name: VMS foundations compatibility
+on: [push, pull_request]
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/check_vms_foundations.py
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -o pipefail
+          git ls-files -z '*.js' '*.cjs' | xargs -0 -r -n 1 node --check
