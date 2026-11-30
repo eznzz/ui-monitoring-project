@@ -2,7 +2,7 @@
 
 Проверка исходной реализации по HTML/CSS/JS и добавленный адаптивный слой `mobile.css`.
 
-**Статус:** выполнена проверка исходного кода и внесены responsive-исправления. Полноценные тесты в реальных мобильных браузерах, проверка скриншотов и assistive technology **пока не проводились**, поэтому это не сертификат бездефектной адаптивности.
+**Статус на 2026-11-30:** main CI 78/78; каталог проверен на 11 ширинах, продуктовые маршруты — smoke при 390 px в обеих настройках темы. Скриншоты создавались в тестах, но ручная визуальная приёмка не выполнена. Полноценные тесты в реальных мобильных браузерах, проверка скриншотов и assistive technology **пока не проводились**, поэтому это не сертификат бездефектной адаптивности.
 
 | Компонент | Обнаруженный риск | Исправление / текущее поведение |
 | --- | --- | --- |
@@ -34,7 +34,7 @@
 
 ## Матрица ручного тестирования
 
-Проверить страницы `/index.html` и `/components/index.html` в светлой и тёмной темах при ширинах **320, 360, 375, 390, 428, 768, 1024, 1440px**.
+Проверить страницы `/index.html` и `/components/index.html` в светлой и тёмной темах при ширинах **320, 360, 375, 390, 428, 600, 768, 1024, 1280, 1440, 1920px**.
 
 Минимальные сценарии:
 1. Открыть закрыть sidebar, dropdown и переключить тему.
@@ -55,7 +55,9 @@
 - Сравнение тап-зон и контраста отдельных состояний с WCAG 2.2.
 - Подтверждение работы mobile Safari, Chrome Android и экранной клавиатуры.
 
-## Исправление Date Range и режим карточек (2026-10-12)
+## История: исправление Date Range и режим карточек (2026-10-12)
+
+Исторический режим карточек ниже не является текущим стандартом каталога. После PR #21 каталог использует горизонтальную прокрутку Data Grid; существующие продуктовые адаптеры сохраняются.
 
 - Для нативных `input[type=date]` задаём `min-width:0`, `max-width:100%` и `box-sizing:border-box`; для сетки `.grid-form` на небольших экранах принудительно используем `minmax(0,1fr)`. Это устраняет типичный intrinsic-size overflow мобильных date-input.
 - Data Table остаётся семантической таблицей на desktop и tablet; на экранах **до 600px** строки превращаются в карточки. Названия полей добавляются через `data-label`, формируются существующим рендерером таблицы.
@@ -77,3 +79,6 @@ The iPhone screenshot showed both native date controls extending beyond the whit
 **Resolution:** each `input[type=date]` is now positioned inside an explicit `.date-input-frame`. The frame owns the visible border, border radius and width; the native input uses `position:absolute; inset:0; width:100%`, preventing WebKit's intrinsic date-control width from affecting layout. Previous conflicting Date Range overrides were replaced by one scoped block in `mobile.css`.
 
 **Local verification:** in Chromium with the relevant page and layout rules, geometry assertions passed at 320, 360, 375, 390, 428, 600, 760, 768 and 1024 CSS pixels; the two input frames remained within panel content bounds and a date value was accepted. This is not a physical-iPhone/Safari confirmation; retest on the device that produced the screenshot.
+
+## Текущая матрица
+См. [CORE_QA.md](CORE_QA.md): автоматические и ручные проверки разделены; карта отсутствует. Расширенные сценарии продуктовых экранов и физические устройства пока не приняты.

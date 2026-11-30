@@ -1,4 +1,4 @@
-# Component Standards — Monitoring Project v0.5
+# Component Standards — Monitoring Project — UMDS Core v1.1 RC
 
 All interactive components must support visible keyboard focus, semantic HTML, and readable text in both themes. The demos are examples, not production-certified accessibility implementations.
 
@@ -33,11 +33,11 @@ All interactive components must support visible keyboard focus, semantic HTML, a
 - Check both light and dark modes and reduced-motion preferences.
 
 ## Remaining work
-Component-level automated tests, responsive touch target auditing, validation patterns, and full keyboard screen-reader QA are planned for v0.9.
+Automated component smoke tests are installed and green. Full product flows, visual, touch and screen-reader acceptance remain pending.
 
 
-## Data Table — v0.6
-- Columns: selection, vessel name, IMO, status, last update.
+## Data Grid — existing Data Table
+- Catalog data are generic fictional objects; product vessel names and IMO remain domain-specific.
 - Supported: client-side search, status filter, ascending/descending sort, selection and pagination (four rows per page).
 - Accessible table semantics: headers, caption, live result count, labeled checkboxes, selected sort direction.
 - The horizontal scroll area is keyboard-focusable on narrow layouts.
@@ -71,7 +71,7 @@ Component-level automated tests, responsive touch target auditing, validation pa
 - Tooltip: hover and keyboard focus support; use for supplementary explanation only.
 - Skeleton & Empty State: loading placeholder and explicit no-results explanation.
 
-More standalone patterns such as uploads, breadcrumbs and dedicated pagination will be addressed as v0.7 page needs are established. Data visualization components (Line, Bar, Donut, Area, KPI/Sparkline) are scheduled for v0.6.5.
+Standalone uploads, breadcrumbs and pagination are installed, as are charts.
 
 ## Data Visualization — v0.6.5
 - **Line**: monthly trend; **Bar**: categorical comparison; **Donut**: part-to-whole; **Area**: accumulated/continuous trend; **KPI/Sparkline**: compact metric summary.
@@ -81,3 +81,6 @@ More standalone patterns such as uploads, breadcrumbs and dedicated pagination w
 - Donut categories also have a textual color legend; information is never conveyed by color alone.
 - Demo data are fictional. No chart should be interpreted as real fleet or port operational statistics.
 - Next QA: cross-browser rendering, screen-reader testing, threshold contrast, localization and integration with real data APIs.
+
+## Current Core additions
+Autocomplete accepts free text; Combobox selects option IDs and clears unmatched values, with explicit chevron toggle. Accordion allows multiple open sections by default. Notification Center uses fa-bell and Context Menu fa-ellipsis-vertical. Data Grid is the only normative structured-data family; key/value, grouped and editable helpers are compatibility primitives, not separate components. Core also includes Textarea, Chips, Progress, Pagination, Dropdown Menu, MultiSelect, Stepper, Tree, File Upload/Preview, Error Page, Page Header and Confirmation. See [pinned component contracts](upstream-vms/components.md). Catalog examples are not product modules. Map is excluded. Existing mobile card behavior in product adapters is preserved; catalog uses locally scrollable tables. UMDS Core v1.1 RC, installed as `1.1-rc-core-pilot` in DESIGN_SYSTEM_VERSION.json; source `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Consumer PR #21 merged at `972a01b43b75db621ad6b74ec55852815727a66c`. Map is expressly excluded. Automated main CI passed (78/78 browser tests, 34/34 pinned blobs); visual and device acceptance remains open.

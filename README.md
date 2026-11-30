@@ -1,6 +1,6 @@
 # Monitoring Project Design System
 
-**UI standard:** [Universal Monitoring Design System Kit v1.0 RC — approved upstream](docs/DESIGN_SYSTEM_CONSTITUTION.md). Monitoring Project consumes the canonical Universal Monitoring Design System Kit standard. The approved constitution is installed. Foundations integration adds canonical tokens and selected shared typography/spacing roles; the local catalog and module logic remain unchanged. See [adoption plan](docs/VMS_ADOPTION.md).
+**UI standard:** [UMDS Core v1.1 RC](docs/DESIGN_SYSTEM_CONSTITUTION.md). UMDS Core v1.1 RC, installed as `1.1-rc-core-pilot` in DESIGN_SYSTEM_VERSION.json; source `3fa101acfcae1b292bea5e927e359d6a90fe6b51`. Consumer PR #21 merged at `972a01b43b75db621ad6b74ec55852815727a66c`. Map is expressly excluded. Automated main CI passed (78/78 browser tests, 34/34 pinned blobs); visual and device acceptance remains open. See [adoption](docs/VMS_ADOPTION.md) and [QA status](docs/CORE_QA.md).
 
 A lightweight, framework-free dashboard template and a growing design system for enterprise interfaces.
 
@@ -21,7 +21,7 @@ When GitHub Pages is enabled, visit `/components/` on the published site.
 - Primary action button and outlined text input
 - Foundations and component documentation
 
-## Design decisions (v0.4)
+## Shared palette (retained from v0.4)
 
 | Token | Light | Dark |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ When GitHub Pages is enabled, visit `/components/` on the published site.
 | Input border | `#CBD5E1` | `#4B5563` |
 | Input focus | `#24518F` | `#81B4F1` |
 
-Outlined input: 40px minimum height, 6px radius, 14px text. More states and variants are planned.
+Outlined input: 40px minimum height, 6px radius, 14px text. See the current component catalog for supported states and variants.
 
 ## Data Visualization (v0.6.5)
 
@@ -39,7 +39,7 @@ Responsive Line, Bar, Donut, Area and KPI/Sparkline examples are now included in
 
 ## Essential Components (v0.6.4)
 
-Search/Filters, Date Range, Status Badge, Switch/Radio, Alert/Validation, Tooltip, Skeleton and Empty State are documented in [Component Catalog](components/index.html). Data visualization is the next planned increment (v0.6.5).
+Search/Filters, Date Range, Status Badge, Switch/Radio, Alert/Validation, Tooltip, Skeleton and Empty State are documented in [Component Catalog](components/index.html). Charts and standalone components are already installed.
 
 ## Advanced Components (v0.6)
 
@@ -83,7 +83,7 @@ MIT — see [LICENSE](LICENSE).
 
 Проект официально использует название **Monitoring Project**. Правила разработки закреплены в [UI Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md). Обязательная поддержка Light/Dark, единых компонентов и мобильных экранов. Адаптивные корректировки объединены в [mobile.css](mobile.css), а предварительный обзор каждого семейства компонентов — в [Mobile UI Audit](docs/mobile-qa.md).
 
-Технические префиксы `vms-*` внутри CSS/JavaScript сохранены для совместимости с исходным каталогом; это не пользовательский бренд.
+Канонические идентификаторы — `umds-*`, `--umds-*`, `UMDS*`. Прежние VMS-идентификаторы сохранены только для совместимости.
 
 ## Архитектура модулей
 
@@ -93,7 +93,7 @@ MIT — see [LICENSE](LICENSE).
 
 [Открыть интерфейс входа](modules/) · [Platform Admin (platform_db)](modules/platform/index.html) · [Company Admin (tenant_db_000001)](modules/tenant/index.html).
 
-Все новые экраны расположены отдельно в каталоге [`modules/`](modules/README.md); оригинальный каталог дизайн-системы и существующий Dashboard не изменены. В Platform Admin при создании компании выбирается **тип объектов** из централизованного mock-справочника (пока только Vessels). В Company Admin создаются пользователи с ролями **office / vessel**, а карточка судна заполняется в [отдельном редакторе Ship Particulars](modules/tenant/vessel.html), основанном на загруженном двухстраничном документе. **Все девять полноценных модулей оплачиваются отдельно и включаются исключительно через интерфейс платформы**. Это статический UI-прототип на mock-данных, не настоящая авторизация или обработка платежей.
+Все новые экраны расположены отдельно в каталоге [`modules/`](modules/README.md); каталог и Dashboard используют обновлённый Core; продуктовая mock-логика сохранена. В Platform Admin при создании компании выбирается **тип объектов** из централизованного mock-справочника (пока только Vessels). В Company Admin создаются пользователи с ролями **office / vessel**, а карточка судна заполняется в [отдельном редакторе Ship Particulars](modules/tenant/vessel.html), основанном на загруженном двухстраничном документе. **Все девять полноценных модулей оплачиваются отдельно и включаются исключительно через интерфейс платформы**. Это статический UI-прототип на mock-данных, не настоящая авторизация или обработка платежей.
 
-## Embedded VMS distribution
-The approved Universal Monitoring Design System Kit v1.0 RC library is vendored locally (tokens, components, dashboard shell CSS/JS). [Version manifest](DESIGN_SYSTEM_VERSION.json) records the upstream commit and exact files. No runtime dependency on the upstream repository; third-party fonts/icons still use CDN. Consumer module behavior is retained. See [adoption plan](docs/VMS_ADOPTION.md).
+## Embedded UMDS Core distribution
+UMDS Core v1.1 RC is vendored locally (tokens, components, dashboard shell CSS/JS). [Version manifest](DESIGN_SYSTEM_VERSION.json) records the upstream commit and exact files. No runtime dependency on the upstream repository; third-party fonts/icons still use CDN. Consumer module behavior is retained. See [adoption plan](docs/VMS_ADOPTION.md).
