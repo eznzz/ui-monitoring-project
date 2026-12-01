@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'none'">
+<title>Tenant Application — Monitoring Project</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css"><link rel="stylesheet" href="../../../tokens/legacy-vms.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../modules/shared/ui.css"><link rel="stylesheet" href="../../../modules/auth/shared/auth.css">
+</head>
+<body class="auth-entry" data-auth-kind="login">
+<main class="auth-layout">
+ <aside class="auth-intro"><a class="auth-brand" href="../../index.html">Monitoring Project</a><div class="mp-stack"><p class="auth-caption">VDMS · /workspace/</p><h1>Tenant Application</h1><p>Рабочее пространство компании. Доступ к модулям определяется разрешениями пользователя.</p></div><p class="auth-caption">UMDS v1.1 RC · UI prototype</p></aside>
+ <section class="auth-main" aria-labelledby="auth-heading">
+ <div class="auth-wrap"><header class="auth-toolbar"><span class="auth-caption">AUTH-03 · Демо</span><button class="mp-btn mp-btn--secondary" type="button" data-theme-toggle aria-pressed="false">Тёмная тема</button></header>
+ <div class="auth-panel mp-stack"><h2 id="auth-heading">Вход в систему</h2><p id="demo-warning" class="auth-note">Это прототип. Вводите только вымышленные данные. Авторизация не выполняется.</p>
+ <section class="auth-context" aria-label="Контекст компании"><span class="mp-help">Компания · только чтение</span><strong>Demo Company</strong><span>DEMO-001</span></section>
+ <form id="auth-form" class="mp-stack" autocomplete="off">
+ <div class="mp-field"><label for="username">Логин</label><input id="username" type="text" maxlength="64" required autocomplete="off" aria-describedby="demo-warning"></div><div class="mp-field"><label for="password">Пароль</label><input id="password" type="password" maxlength="128" required autocomplete="off" aria-describedby="demo-warning"></div><div class="mp-field"><label for="mfa">Код MFA</label><input id="mfa" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 цифр" required autocomplete="off" aria-describedby="demo-warning"></div>
+ <button type="submit" class="mp-btn mp-btn--primary mp-btn--full">Проверить форму входа</button>
+ </form>
+ <p id="auth-feedback" role="status" aria-live="polite" hidden></p>
+ <a href="../../tenant/index.html" class="mp-btn mp-btn--secondary">Открыть демонстрационную рабочую область</a>
+ </div><a href="../../index.html">Все демонстрационные точки входа</a></div>
+ </section>
+</main><script src="../shared/auth.js"></script></body></html>

@@ -12,7 +12,7 @@ Status: frontend design baseline, 2026-12-01. Supersedes the single-login propos
 | AUTH-04 | Reviewer invitation | /central/reviewer/accept | modules/auth/central/invitation.html |
 | AUTH-05 | First Admin invitation | /workspace/ (invitation state) | modules/auth/tenant/invitation.html |
 
-Routes describe application entrypoints, not production origins. Prototype paths are planned, not existing files.
+Routes describe application entrypoints, not production origins. Prototype paths are implemented as static mock screens; browser and manual acceptance pending.
 
 Central Platform: login, password and six-digit MFA; platform administrators and reviewers share an entrypoint but have different permission-driven navigation. Tenant Operator: local operator username and password, independent technical administration context. Tenant Application: login, password and six-digit MFA; display server-provided company context read-only, with loading and unavailable states. Company administration, office and vessel workspaces are target permission-driven destinations, not role choices on the login form.
 

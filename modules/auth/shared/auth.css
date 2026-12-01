@@ -1,0 +1,26 @@
+/* Local composition only: controls are reused from modules/shared/ui.css. */
+.auth-entry{margin:0;background:var(--umds-color-canvas);color:var(--umds-color-text);font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);line-height:var(--umds-type-body-line)}
+.auth-entry *{box-sizing:border-box}
+.auth-layout{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth-intro,.auth-main{padding:var(--umds-space-12);min-width:0}
+.auth-intro{display:flex;flex-direction:column;justify-content:space-between;gap:var(--umds-space-12);background:var(--umds-color-surface);border-inline-end:1px solid var(--umds-color-border)}
+.auth-brand{font-weight:var(--umds-weight-semibold);color:var(--umds-color-primary)}
+.auth-intro h1{margin:0;font-size:var(--umds-type-display-size);line-height:var(--umds-type-display-line);font-weight:var(--umds-type-display-weight)}
+.auth-intro p,.auth-panel p{margin:0;overflow-wrap:anywhere}
+.auth-main{display:grid;align-content:center;justify-items:center}
+.auth-wrap{width:min(100%,30rem);display:grid;gap:var(--umds-space-4)}
+.auth-toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--umds-space-3);flex-wrap:wrap}
+.auth-panel{padding:var(--umds-space-6);background:var(--umds-color-surface);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-card)}
+.auth-panel h2{margin:0;font-size:var(--umds-type-page-title-size);line-height:var(--umds-type-page-title-line);font-weight:var(--umds-type-page-title-weight)}
+.auth-caption,.auth-note{color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line)}
+.auth-context{display:grid;gap:var(--umds-space-2);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);padding:var(--umds-space-3)}
+.auth-entry a:not(.mp-btn){color:var(--umds-color-primary)}
+.auth-entry :is(a,button,input):focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
+.auth-entry [hidden]{display:none}
+#auth-feedback{padding:var(--umds-space-3);border-radius:var(--umds-radius-panel);background:var(--umds-color-info-bg);color:var(--umds-color-info)}
+#auth-feedback[role=alert]{background:var(--umds-color-error-bg);color:var(--umds-color-error)}
+.auth-entry .mp-btn{min-height:var(--umds-control-lg)}
+.auth-directory{width:min(100%,54rem);margin:auto;padding:var(--umds-space-6)}
+.auth-directory .auth-panel{margin-top:var(--umds-space-4)}
+@media(max-width:900px){.auth-layout{grid-template-columns:minmax(0,1fr)}.auth-intro,.auth-main{padding:var(--umds-space-6)}.auth-intro{gap:var(--umds-space-4);border-inline-end:0;border-bottom:1px solid var(--umds-color-border)}}
+@media(max-width:480px){.auth-intro,.auth-main,.auth-directory{padding:var(--umds-space-4)}.auth-panel{padding:var(--umds-space-4)}.auth-entry input{font-size:var(--umds-type-mobile-input-size);line-height:var(--umds-type-mobile-input-line)}}

@@ -1,17 +1,12 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=auth/login.html">
-<title>Monitoring Project — начальные экраны</title>
-<link rel="stylesheet" href="../tokens/tokens.css?v=1.1-core"><link rel="stylesheet" href="../tokens/legacy-vms.css?v=1.1-core">
-<link rel="stylesheet" href="shared/ui.css">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'none'">
+<title>Точки входа — Monitoring Project</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="../tokens/legacy-vms.css"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../modules/shared/ui.css"><link rel="stylesheet" href="../modules/auth/shared/auth.css">
 </head>
-<body>
-<main style="max-width:560px;margin:15vh auto;padding:22px">
-  <h1>Monitoring Project</h1>
-  <p>Открываем экран входа. Если переход не произошёл, <a href="auth/login.html">перейдите к демо входа</a>.</p>
-</main>
-</body>
-</html>
+<body class="auth-entry"><main class="auth-directory mp-stack"><header class="auth-toolbar"><a href="../index.html">Monitoring Project</a><button class="mp-btn mp-btn--secondary" data-theme-toggle type="button" aria-pressed="false">Тёмная тема</button></header><h1>Точки входа VDMS</h1><p>Независимые демонстрационные контуры. Это каталог прототипов, а не выбор роли при входе.</p><section class="auth-panel mp-stack"><span class="auth-caption">AUTH-01 · /central/</span><h2>Central Platform</h2><p>Управление платформой и согласование заявок. Рабочая область зависит от подтверждённых прав аккаунта.</p><a class="mp-btn mp-btn--secondary" href="auth/central/login.html">Открыть экран</a></section>
+<section class="auth-panel mp-stack"><span class="auth-caption">AUTH-02 · /operator/</span><h2>Tenant Operator</h2><p>Отдельный контур технического администрирования сервера компании.</p><a class="mp-btn mp-btn--secondary" href="auth/operator/login.html">Открыть экран</a></section>
+<section class="auth-panel mp-stack"><span class="auth-caption">AUTH-03 · /workspace/</span><h2>Tenant Application</h2><p>Рабочее пространство компании. Доступ к модулям определяется разрешениями пользователя.</p><a class="mp-btn mp-btn--secondary" href="auth/tenant/login.html">Открыть экран</a></section>
+<section class="auth-panel mp-stack"><span class="auth-caption">AUTH-04 · /central/reviewer/accept</span><h2>Reviewer Invitation</h2><p>Настройка личного аккаунта проверяющего. После активации предусмотрено подтверждение владельцем платформы.</p><a class="mp-btn mp-btn--secondary" href="auth/central/invitation.html">Открыть экран</a></section>
+<section class="auth-panel mp-stack"><span class="auth-caption">AUTH-05 · /workspace/</span><h2>First Admin Invitation</h2><p>Первичная настройка аккаунта администратора компании.</p><a class="mp-btn mp-btn--secondary" href="auth/tenant/invitation.html">Открыть экран</a></section><a href="auth/login.html">Предыдущий единый демо-вход</a></main><script src="auth/shared/auth.js"></script></body></html>
