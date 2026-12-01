@@ -25,7 +25,7 @@ async function screenshot(page,info,name,fullPage=false){
 for(const [name,route,ready] of routes)for(const width of widths)for(const dark of [false,true]){
  test("product "+name+" "+width+" "+(dark?"dark":"light"),async({page},info)=>{
   await page.setViewportSize({width,height:900});const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  await page.goto("/");await theme(page,dark);
+  await page.addInitScript(d=>{localStorage.setItem("umds-theme",d?"dark":"light");localStorage.setItem("vms-theme",d?"dark":"light");},dark);
   const response=await page.goto(route);expect(response.ok()).toBe(true);await expect(page.locator(ready)).toBeVisible();
   await assertTheme(page,dark);await geometry(page,name);
   if([390,1280].includes(width))await screenshot(page,info,name+"-"+width+"-"+(dark?"dark":"light"));
